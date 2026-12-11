@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/*
+ * GENZ design tokens
+ * Colour carries meaning across the product:
+ *   violet → asking / primary action
+ *   cyan   → answers / mentor responses
+ *   amber  → live and time-sensitive
+ */
+@theme {
+  --color-midnight: #111827;
+  --color-midnight-800: #1f2937;
+  --color-violet: #6558f5;
+  --color-violet-700: #4f43d9;
+  --color-violet-50: #efeefe;
+  --color-violet-100: #e1defd;
+  --color-cyan: #35b6c9;
+  --color-cyan-700: #1d7f8e;
+  --color-cyan-50: #e8f7f9;
+  --color-cloud: #f5f6fa;
+  --color-amber: #ffb86b;
+  --color-amber-700: #a65b0a;
+  --color-amber-50: #fff4e6;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-ink-subtle: #6b7280;
+  --color-line: #e4e6ee;
+  --color-line-strong: #d3d6e2;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
+  --shadow-soft: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px -12px rgb(17 24 39 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(17 24 39 / 0.05), 0 20px 40px -16px rgb(41 34 140 / 0.22);
+
+  --animate-rise: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchor/segment scrolls clear of the 4.5rem sticky navbar */
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-cloud);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  ::selection {
+    background: var(--color-violet-100);
+  }
+}
+
+/* Subtle dotted field used behind the hero */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(17 24 39 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
