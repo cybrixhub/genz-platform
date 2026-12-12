@@ -1,31 +1,38 @@
-# Brand direction
+# Ask GenZ brand
 
-`GENZ` is a temporary working name. The name lives in one place, `src/config/site.ts`.
-The wordmark, page titles, metadata and footer all read from it.
+**Name:** Ask GenZ. It is written in lowercase in the wordmark (`ask` + `genz`).
+**Tagline:** Ask Freely. Think Deeply. Learn Better.
+**Hero line:** Your Questions Deserve Better Answers.
 
-## Name alternatives
+The name, tagline and social links live in one file, `src/config/site.ts`. The wordmark, page titles, metadata and footer all read from it.
 
-Before committing to any of these, check trademark and domain availability.
+## Logo
 
-| Name | Tagline | Why it fits |
+- **Mark.** A chunky amber speech bubble with a heavy ink outline, a bold question mark and a hard offset shadow. It is drawn as inline SVG in `src/components/brand/logo.tsx`, so it needs no image request, and the favicon (`src/app/icon.svg`) uses the same shape.
+- **Wordmark.** Lowercase Unbounded ExtraBold with tight tracking: "ask" in violet (amber on dark backgrounds) and "genz" in ink.
+- **Motion.** The mark tilts slightly on hover.
+
+## Look: "chunky"
+
+| Element | Rule |
+| --- | --- |
+| Outlines | 2–3px solid ink (`#111827`) on cards, buttons and chips |
+| Shadows | Hard offset ink shadows with no blur (`chunky`, `chunky-sm` and `chunky-lg` utilities) |
+| Press | Buttons lift on hover and press flat on click (`press` utility) |
+| Colour | Solid blocks of violet, cyan, amber and bubblegum. No neon and no decorative gradients |
+| Type | Unbounded for display text, Instrument Sans for body text |
+| Personality | Slightly tilted stickers, used sparingly (at most one or two per section) |
+| Background | A faint grid paper on the hero and page headers |
+
+## Palette
+
+| Token | Hex | Use |
 | --- | --- | --- |
-| **Askwell** | Ask well. Learn for real. | Puts the core action first and suggests quality without sounding academic. |
-| **Sidequest** | The learning school skipped. | Gen Z vernacular: curiosity as an adventure off the main path. |
-| **Threadwise** | Every question, followed through. | Hints at conversation threads and at wisdom. It suits video answers and discussions. |
-| **Halfway** | Meet someone who's been there. | Mentorship as meeting in the middle. Warm, human and easy to remember. |
-| **Ponder** | Think it through, together. | Calm and thoughtful, with a quieter tone than typical edtech names. |
+| ink | #111827 | Text, outlines, shadows, dark sections |
+| violet | #6558F5 | Primary actions, faith category |
+| cyan | #35B6C9 | Psychology and Pakistan categories |
+| amber | #FFB86B | Logo, highlights, live sessions |
+| bubblegum | #FF9EC7 | Culture and relationships categories |
+| cloud | #F5F6FA | Page background |
 
-## Visual identity
-
-- **Mark:** a speech bubble (asking) holding a four-point spark (the answer). It is built in SVG in
-  `src/components/brand/logo.tsx`. It works at 16px and as an app icon.
-- **Wordmark:** Bricolage Grotesque Bold, tight tracking (-0.04em). It has character without novelty.
-- **Colour has meaning across the product:**
-  - Violet `#6558F5`: asking and primary actions
-  - Cyan `#35B6C9`: answers and mentor responses
-  - Amber `#FFB86B`: live and time-sensitive moments
-  - Midnight `#111827`: text and the one dark moment per page
-  - Cloud `#F5F6FA`: the page base
-- **Type:** Bricolage Grotesque for display and Instrument Sans for body. Labels use sentence case,
-  with no all-caps eyebrows.
-- **Motion:** one orchestrated hero entrance and subtle one-time reveals. Reduced motion is respected.
+Tints (lilac, sky, butter, blush) are used for large surfaces. All tokens live in the `@theme` block of `src/app/globals.css`.

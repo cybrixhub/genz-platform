@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
-const publicRoutes = ["", "/mentors", "/questions", "/topics", "/about"];
+const publicRoutes = ["", "/topics", "/mentors", "/questions", "/about", "/contact", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicRoutes.map((path) => ({

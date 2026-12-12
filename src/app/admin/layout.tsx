@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { MinimalShell } from "@/components/layout/minimal-shell";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { adminPages } from "@/config/dashboard";
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin | Ask GenZ" }, robots: { index: false, follow: false } };
 
 /**
- * Admin console. Role required: "admin".
- * Phase 4: server-side role check here + RLS policies on every admin table.
+ * Admin dashboard. Role required: "admin" or "super_admin" (moderators get a
+ * reduced view later). Server-side role check goes here with accounts (M2).
  */
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <MinimalShell label="Admin">{children}</MinimalShell>;
+export default function AdminLayout({ children }: LayoutProps<"/admin">) {
+  return (
+    <DashboardShell label="Admin" pages={adminPages}>
+      {children}
+    </DashboardShell>
+  );
 }

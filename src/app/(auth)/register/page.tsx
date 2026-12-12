@@ -6,14 +6,16 @@ export const metadata: Metadata = { title: "Create account" };
 export default function RegisterPage() {
   return (
     <PhaseNotice
-      phase="Phase 2"
+      phase="the accounts release"
       title="Accounts open soon"
-      description="Registration launches with the database and authentication layer. Until then, everything you see is a design preview."
+      description="With an account you can ask questions, track their status, follow mentors and save videos."
       planned={[
-        "Sign up as a learner in under a minute",
-        "Pick topics you care about to personalise your feed",
-        "Apply to become a mentor, with review by the admin team",
-        "Reserve seats for live sessions",
+        "Ask questions, named or anonymous",
+        "Track every question's status",
+        "Follow mentors",
+        "Save videos and bookmarks",
+        "Join live sessions",
+        "Answer notifications",
       ]}
     />
   );

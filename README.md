@@ -1,8 +1,8 @@
-# GENZ: Ask freely. Think deeply. Learn better.
+# Ask GenZ: Ask Freely. Think Deeply. Learn Better.
 
-A knowledge and mentorship platform for students and young adults. This is **Phase 1**: the public
-website, the design system and the route architecture. It has no backend, authentication or database
-yet, and every piece of content is clearly marked mock data.
+A knowledge, mentorship and discussion platform for Gen Z. Built so far: the public website, the design
+system, the route architecture and the database schema (`supabase/`, not yet connected to the app).
+There is no sign-in yet, and every piece of content on the site is clearly marked mock data.
 
 ## Run it
 
@@ -25,30 +25,33 @@ Lucide icons, Motion (LazyMotion, about 15kb), and fonts self-hosted through `ne
 src/
   app/
     layout.tsx            Root: fonts, metadata, skip link, Motion provider
-    globals.css           Design tokens (@theme): colours, type, radii, shadows
+    globals.css           Design tokens (@theme) and chunky utilities (chunky, press, bg-grid)
     (site)/               Public site, wrapped in Navbar + Footer
       page.tsx            Homepage
-      mentors/ questions/ questions/ask/ topics/ about/
+      topics/ mentors/ questions/ questions/ask/ about/ contact/ privacy/
     (auth)/               /login and /register (Supabase Auth in Phase 2)
     dashboard/            Member area: own layout, future role guard
     mentor/               Mentor portal: own layout, future role guard
     admin/                Admin console: own layout, future role guard
     sitemap.ts robots.ts not-found.tsx
   components/
-    ui/                   Button, Badge, Avatar, Container, Section
+    ui/                   Button, Chip, Sticker, Avatar, Container, Section
     brand/                SVG logo mark and wordmark
     layout/               Navbar, MobileNav, NavLink, Footer, MinimalShell
-    cards/                MentorCard, QuestionRow, TopicTile, VideoCard, DiscussionRow, SessionCard
+    cards/                Category, Mentor, Question, Video, Discussion, Session, Testimonial cards
     home/                 One file per homepage section
     motion/               MotionProvider, Reveal (client islands)
     shared/               PageHeader, PhaseNotice
-    topics/               TopicIcon map
   config/                 site.ts (brand), navigation.ts
-  data/mock/              MOCK DATA only
+  data/categories.ts      The 8 topic areas and subtopics from the requirements (product content)
+  data/mock/              MOCK DATA only (mentors, questions, videos, sessions, testimonials)
   lib/data/               Data access layer: the only thing the UI calls
-  lib/                    utils (cn, initials), format (numbers, dates)
+  lib/                    utils, format, status (9 question statuses), tones
   types/                  Domain types that mirror the planned database schema
-docs/BRAND.md             Name alternatives and identity direction
+docs/BRAND.md             Logo, chunky style rules and palette
+docs/BUILD-PLAN.md        Milestones, following the requirements document phases
+docs/DATABASE.md          Supabase setup, commands, tests and admin tasks
+supabase/                 Migrations, seed data, pgTAP access tests, local config
 ```
 
 ## Architecture notes
@@ -64,6 +67,5 @@ docs/BRAND.md             Name alternatives and identity direction
 
 ## Roadmap
 
-1. **Phase 2:** PostgreSQL schema, Supabase Auth, real questions, mentors and topics, the ask flow.
-2. **Phase 3:** member dashboard and individual mentor portals (inbox, answers, video upload).
-3. **Phase 4:** admin console (verification, moderation, roles, analytics).
+See [docs/BUILD-PLAN.md](docs/BUILD-PLAN.md). The database schema (roles, question workflow, mentor
+assignments, video approval) is in `supabase/` and documented in [docs/DATABASE.md](docs/DATABASE.md).

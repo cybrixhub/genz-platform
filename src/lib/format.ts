@@ -39,3 +39,24 @@ export function formatSessionDate(iso: string) {
     }).format(date),
   };
 }
+
+/** "Due in 2d", "Due in 5h", "Overdue by 1d", relative to a reference date. */
+export function formatDue(iso: string, now: Date): { label: string; overdue: boolean; soon: boolean } {
+  const diffHours = (new Date(iso).getTime() - now.getTime()) / 3_600_000;
+  const abs = Math.abs(diffHours);
+  const span = abs < 24 ? `${Math.max(Math.round(abs), 1)}h` : `${Math.round(abs / 24)}d`;
+  return diffHours < 0
+    ? { label: `Overdue by ${span}`, overdue: true, soon: false }
+    : { label: `Due in ${span}`, overdue: false, soon: diffHours < 36 };
+}
+
+/** "11 Dec, 10:15 UTC" */
+export function formatDateTime(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "UTC",
+  }).format(new Date(iso)) + " UTC";
+}

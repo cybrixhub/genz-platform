@@ -1,9 +1,10 @@
 import { Hammer } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
+import { Sticker } from "@/components/ui/chip";
 
 /**
- * Honest placeholder for features that are designed but not built yet.
- * Lists what the screen will contain so stakeholders can review scope.
+ * Honest placeholder for screens that are designed but not built yet.
+ * Lists what the screen will contain, taken from the requirements document.
  */
 export function PhaseNotice({
   phase,
@@ -21,25 +22,24 @@ export function PhaseNotice({
   backLabel?: string;
 }) {
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-[var(--radius-panel)] bg-white p-8 shadow-[var(--shadow-soft)] ring-1 ring-line sm:p-12">
-      <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-700">
-        <Hammer className="size-4" aria-hidden="true" />
-        Planned for {phase}
-      </span>
-      <h2 className="mt-6 text-3xl font-semibold leading-tight text-ink">{title}</h2>
-      <p className="mt-3 text-lg leading-relaxed text-ink-muted">{description}</p>
+    <div className="chunky-lg w-full max-w-2xl rounded-[2rem] bg-paper p-7 sm:p-10">
+      <Sticker tone="amber" tilt={-3}>
+        <Hammer className="size-4" strokeWidth={2.75} aria-hidden="true" />
+        Coming in {phase}
+      </Sticker>
+      <h2 className="mt-7 text-3xl font-black leading-[1.02] tracking-[-0.045em] sm:text-4xl">{title}</h2>
+      <p className="mt-4 text-lg leading-relaxed text-ink-soft">{description}</p>
 
-      <h3 className="mt-8 font-sans text-sm font-semibold tracking-normal text-ink">What this screen will include</h3>
-      <ul className="mt-3 space-y-2.5">
+      <h3 className="mt-8 font-display text-sm font-extrabold">What you&apos;ll get here</h3>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {planned.map((item) => (
-          <li key={item} className="flex gap-3 text-[0.9375rem] text-ink-muted">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-violet" aria-hidden="true" />
+          <li key={item} className="rounded-xl border-2 border-ink bg-cloud px-3 py-2 text-sm font-semibold">
             {item}
           </li>
         ))}
       </ul>
 
-      <ButtonLink href={backHref} variant="secondary" className="mt-10">
+      <ButtonLink href={backHref} variant="paper" className="mt-10">
         {backLabel}
       </ButtonLink>
     </div>

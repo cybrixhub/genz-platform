@@ -1,65 +1,50 @@
 import Link from "next/link";
 import { Eye, Play } from "lucide-react";
-import type { Accent, VideoAnswer } from "@/types";
+import type { Category, VideoAnswer } from "@/types";
 import { Avatar } from "@/components/ui/avatar";
+import { toneSolid } from "@/lib/tones";
 import { formatCount, formatDuration } from "@/lib/format";
-import { cn, initials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
-const thumbTone: Record<Accent, string> = {
-  violet: "bg-[linear-gradient(135deg,#e1defd_0%,#c9c3fb_100%)] text-violet/25",
-  cyan: "bg-[linear-gradient(135deg,#dff3f6_0%,#b5e3ea_100%)] text-cyan-700/20",
-  amber: "bg-[linear-gradient(135deg,#fff1df_0%,#ffd9ad_100%)] text-amber-700/20",
-  midnight: "bg-[linear-gradient(135deg,#1f2937_0%,#111827_100%)] text-white/10",
-};
-
-/** Video answer card. The thumbnail is pure CSS until real video exists. */
-export function VideoCard({ video }: { video: VideoAnswer }) {
+/** Thumbnail drawn in CSS, styled like a bold creator thumbnail. */
+export function VideoCard({ video, category }: { video: VideoAnswer; category?: Category }) {
   return (
     <article className="group relative flex flex-col">
       <div
         className={cn(
-          "relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] ring-1 ring-line",
-          thumbTone[video.accent],
+          "chunky press relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[1.5rem] p-5",
+          toneSolid[video.tone],
         )}
       >
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-6 -left-2 font-display text-[9rem] font-bold leading-none tracking-tighter"
-        >
-          {initials(video.mentorName)}
+        <span className="self-start rounded-full border-2 border-ink bg-paper px-2.5 py-0.5 text-xs font-bold text-ink">
+          {category?.shortName ?? "Video"}
         </span>
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 m-auto inline-flex size-16 items-center justify-center rounded-full bg-white/95 text-midnight shadow-[var(--shadow-lift)] transition-transform duration-300 group-hover:scale-105"
-        >
-          <Play className="ml-0.5 size-6 fill-current" />
-        </span>
-        <span className="absolute bottom-3 right-3 rounded-md bg-midnight/85 px-2 py-1 text-xs font-semibold text-white">
-          <span className="sr-only">Duration </span>
-          {formatDuration(video.durationSeconds)}
-        </span>
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-ink">
-          {video.topic}
-        </span>
+        <h3 className="line-clamp-3 py-3 font-display text-[1.35rem] font-black leading-[1.05] tracking-[-0.04em] sm:text-[1.45rem]">
+          <Link href="/questions" className="after:absolute after:inset-0 focus-visible:outline-none">
+            {video.title}
+          </Link>
+        </h3>
+        <div className="flex items-end justify-between">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-14 items-center justify-center rounded-full border-[2.5px] border-ink bg-paper text-ink transition-transform duration-300 group-hover:scale-110"
+          >
+            <Play className="ml-1 size-6 fill-current" />
+          </span>
+          <span className="rounded-lg border-2 border-ink bg-ink px-2 py-0.5 text-xs font-bold text-paper">
+            <span className="sr-only">Duration </span>
+            {formatDuration(video.durationSeconds)}
+          </span>
+        </div>
       </div>
 
-      <h3 className="mt-4 text-lg font-semibold leading-snug text-ink">
-        <Link
-          href="/questions"
-          className="after:absolute after:inset-0 group-hover:text-violet-700 focus-visible:outline-none"
-        >
-          {video.title}
-        </Link>
-      </h3>
-      <div className="mt-3 flex items-center justify-between gap-3 text-sm">
-        <span className="flex min-w-0 items-center gap-2 text-ink-muted">
-          <Avatar name={video.mentorName} accent={video.accent} size="xs" />
-          <span className="truncate">
-            {video.mentorName}, {video.mentorHeadline}
-          </span>
+      <div className="mt-4 flex items-center justify-between gap-3 px-1 text-sm font-semibold">
+        <span className="flex min-w-0 items-center gap-2">
+          <Avatar name={video.mentorName} tone={video.tone} size="xs" />
+          <span className="truncate">{video.mentorName}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-1 text-ink-subtle">
-          <Eye className="size-4" aria-hidden="true" />
+        <span className="flex shrink-0 items-center gap-1 text-ink-muted">
+          <Eye className="size-4" strokeWidth={2.5} aria-hidden="true" />
           {formatCount(video.views)}
           <span className="sr-only">views</span>
         </span>

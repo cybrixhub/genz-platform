@@ -3,22 +3,26 @@ import { Container } from "@/components/ui/container";
 import { PhaseNotice } from "@/components/shared/phase-notice";
 
 export const metadata: Metadata = {
-  title: "Ask a question",
+  title: "Ask a Question",
   robots: { index: false },
 };
 
 export default function AskQuestionPage() {
   return (
-    <Container className="py-16 sm:py-24">
+    <Container className="bg-grid flex justify-center py-14 sm:py-20">
       <PhaseNotice
-        phase="Phase 2"
+        phase="the accounts release"
         title="Asking opens with accounts"
-        description="Questions are tied to a signed-in account so mentors can reply and you can follow up. This flow ships together with authentication."
+        description="Questions are linked to your account so you can track their status and get notified when your answer is published. This form ships with sign-up."
         planned={[
-          "Question composer with title, details and topic",
-          "Mentor picker filtered by topic, rating and response time",
-          "Option to request a written or video answer",
-          "Similar questions shown before you post, to avoid duplicates",
+          "Question title and details",
+          "Category and subcategory",
+          "Preferred mentor (optional)",
+          "Ask anonymously",
+          "Optional attachment",
+          "Your unique Question ID",
+          "Similar answered questions first",
+          "Status tracking and alerts",
         ]}
         backHref="/questions"
         backLabel="Browse questions"

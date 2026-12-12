@@ -4,23 +4,24 @@ import { Container } from "@/components/ui/container";
 export function PageHeader({
   title,
   description,
+  sticker,
   children,
 }: {
   title: string;
   description?: string;
+  sticker?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-line">
-      <div
-        aria-hidden="true"
-        className="bg-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-      />
-      <Container className="relative py-16 sm:py-20">
-        <h1 className="max-w-3xl text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
+    <header className="bg-grid border-b-[3px] border-ink">
+      <Container className="py-14 sm:py-20">
+        {sticker ? <div className="mb-6">{sticker}</div> : null}
+        <h1 className="max-w-4xl text-[clamp(2.4rem,6.5vw,5rem)] font-black leading-[0.93] tracking-[-0.05em] text-ink">
           {title}
         </h1>
-        {description ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">{description}</p> : null}
+        {description ? (
+          <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-ink-soft">{description}</p>
+        ) : null}
         {children}
       </Container>
     </header>

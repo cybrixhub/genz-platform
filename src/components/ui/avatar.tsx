@@ -1,32 +1,23 @@
-import type { Accent } from "@/types";
+import type { Tone } from "@/types";
+import { toneSolid } from "@/lib/tones";
 import { cn, initials } from "@/lib/utils";
 
-const accents: Record<Accent, string> = {
-  violet: "bg-violet-100 text-violet-700",
-  cyan: "bg-cyan-50 text-cyan-700",
-  amber: "bg-amber-50 text-amber-700",
-  midnight: "bg-midnight text-white",
-};
-
 const sizes = {
-  xs: "size-7 text-[0.6875rem]",
-  sm: "size-9 text-xs",
-  md: "size-12 text-sm",
-  lg: "size-16 text-lg",
+  xs: "size-8 text-[0.625rem] border-2",
+  sm: "size-10 text-xs border-2",
+  md: "size-14 text-base border-[2.5px]",
+  lg: "size-20 text-xl border-[3px]",
 } as const;
 
-/**
- * Initials avatar. Keeps the page free of image payloads until real
- * profile photos come from Supabase Storage.
- */
+/** Initials avatar. Real photos come from storage in the database phase. */
 export function Avatar({
   name,
-  accent = "violet",
+  tone = "violet",
   size = "sm",
   className,
 }: {
   name: string;
-  accent?: Accent;
+  tone?: Tone;
   size?: keyof typeof sizes;
   className?: string;
 }) {
@@ -34,13 +25,13 @@ export function Avatar({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 select-none items-center justify-center rounded-full font-display font-semibold",
-        accents[accent],
+        "inline-flex shrink-0 select-none items-center justify-center rounded-full border-ink font-display font-extrabold",
+        toneSolid[tone],
         sizes[size],
         className,
       )}
     >
-      {initials(name)}
+      {initials(name.replace(/^(Dr\.|Prof\.)\s+/, ""))}
     </span>
   );
 }

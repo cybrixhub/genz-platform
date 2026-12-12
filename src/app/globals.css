@@ -1,51 +1,48 @@
 @import "tailwindcss";
 
 /*
- * GENZ design tokens
- * Colour carries meaning across the product:
- *   violet → asking / primary action
- *   cyan   → answers / mentor responses
- *   amber  → live and time-sensitive
+ * Ask GenZ design tokens: chunky, sticker-style, high contrast.
+ * Every card/button shares one recipe: thick ink outline + hard offset shadow.
  */
 @theme {
-  --color-midnight: #111827;
-  --color-midnight-800: #1f2937;
-  --color-violet: #6558f5;
-  --color-violet-700: #4f43d9;
-  --color-violet-50: #efeefe;
-  --color-violet-100: #e1defd;
-  --color-cyan: #35b6c9;
-  --color-cyan-700: #1d7f8e;
-  --color-cyan-50: #e8f7f9;
-  --color-cloud: #f5f6fa;
-  --color-amber: #ffb86b;
-  --color-amber-700: #a65b0a;
-  --color-amber-50: #fff4e6;
   --color-ink: #111827;
+  --color-ink-soft: #374151;
   --color-ink-muted: #4b5563;
-  --color-ink-subtle: #6b7280;
-  --color-line: #e4e6ee;
-  --color-line-strong: #d3d6e2;
+  --color-violet: #6558f5;
+  --color-violet-deep: #4f43d9;
+  --color-lilac: #e6e3ff;
+  --color-cyan: #35b6c9;
+  --color-sky: #d7f3f7;
+  --color-amber: #ffb86b;
+  --color-butter: #ffe9cc;
+  --color-bubblegum: #ff9ec7;
+  --color-blush: #ffe1ee;
+  --color-cloud: #f5f6fa;
+  --color-paper: #ffffff;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
 
-  --radius-card: 1.25rem;
-  --radius-panel: 2rem;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pop: pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 
-  --shadow-soft: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px -12px rgb(17 24 39 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(17 24 39 / 0.05), 0 20px 40px -16px rgb(41 34 140 / 0.22);
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
-  --animate-rise: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes rise {
+  @keyframes pop {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(18px) scale(0.96) rotate(var(--tilt, 0deg));
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
     }
   }
 }
@@ -53,8 +50,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Keep anchor/segment scrolls clear of the 4.5rem sticky navbar */
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -67,10 +63,8 @@
 
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -79,20 +73,52 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-violet);
+    outline: 3px solid var(--color-violet);
     outline-offset: 3px;
-    border-radius: 0.5rem;
   }
 
   ::selection {
-    background: var(--color-violet-100);
+    background: var(--color-amber);
+    color: var(--color-ink);
   }
 }
 
-/* Subtle dotted field used behind the hero */
-@utility bg-dots {
-  background-image: radial-gradient(rgb(17 24 39 / 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* The chunky recipe */
+@utility chunky {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+
+@utility chunky-sm {
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+@utility chunky-lg {
+  border: 3px solid var(--color-ink);
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+
+/* Press feel for interactive chunky elements */
+@utility press {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 var(--color-ink);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(17 24 39 / 0.06) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgb(17 24 39 / 0.06) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
 }
 
 @media (prefers-reduced-motion: reduce) {

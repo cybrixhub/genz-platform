@@ -6,14 +6,16 @@ export const metadata: Metadata = { title: "Log in" };
 export default function LoginPage() {
   return (
     <PhaseNotice
-      phase="Phase 2"
+      phase="the accounts release"
       title="Log in isn't live yet"
-      description="Sign-in will use Supabase Auth with secure, server-side sessions. Nothing on this preview collects credentials."
+      description="Sign-in arrives with secure, server-side accounts. This preview doesn't collect any passwords."
       planned={[
-        "Email magic link and password sign-in",
-        "Google and Apple sign-in",
-        "Role-aware redirect to the member, mentor or admin area",
-        "Password reset and email verification",
+        "Email and password sign-in",
+        "Password reset",
+        "Email verification",
+        "Separate mentor login portal",
+        "Role-based dashboards",
+        "Notification preferences",
       ]}
     />
   );

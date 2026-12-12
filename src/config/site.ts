@@ -1,15 +1,25 @@
 /**
- * Brand + site configuration.
- * GENZ is a temporary working name: change it here and every logo,
- * title, metadata entry and footer line updates with it.
+ * Brand + site configuration. Every logo, title and footer line reads from here.
  */
 export const siteConfig = {
-  name: "GENZ",
-  tagline: "Ask freely. Think deeply. Learn better.",
+  name: "Ask GenZ",
+  /** Wordmark parts, rendered as "ask" + "genz". */
+  wordmark: { lead: "ask", main: "genz" },
+  tagline: "Ask Freely. Think Deeply. Learn Better.",
   description:
-    "GENZ is a knowledge and mentorship platform where students and young adults ask real questions, choose mentors, and learn from thoughtful video answers and discussions.",
+    "Ask GenZ is a knowledge and mentorship platform where Gen Z asks difficult questions about faith, ideology, society, psychology and life, and gets video answers from qualified mentors.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_US",
+  /**
+   * Social profiles. Leave href empty until the official accounts exist:
+   * empty entries render as "coming soon" instead of linking to someone else's handle.
+   */
+  social: [
+    { label: "YouTube", href: "" },
+    { label: "Instagram", href: "" },
+    { label: "TikTok", href: "" },
+    { label: "X", href: "" },
+  ],
 } as const;
 
 export type SiteConfig = typeof siteConfig;

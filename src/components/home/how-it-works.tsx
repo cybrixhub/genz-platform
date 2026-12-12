@@ -1,68 +1,63 @@
-import { MessageCircleQuestion, PlayCircle, UsersRound, type LucideIcon } from "lucide-react";
-import { Section } from "@/components/ui/section";
+import { Compass, MessageCircleQuestion, PlayCircle, UserRoundCheck, type LucideIcon } from "lucide-react";
+import type { Tone } from "@/types";
+import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/motion/reveal";
+import { toneSolid } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
-interface Step {
-  title: string;
-  body: string;
-  icon: LucideIcon;
-  tone: string;
-}
-
-const steps: Step[] = [
+const steps: { title: string; body: string; icon: LucideIcon; tone: Tone }[] = [
   {
-    title: "Ask",
-    body: "Write the question the way you'd say it to a friend. Add context if you want. No question is too small.",
+    title: "Ask your question",
+    body: "Write it the way you'd say it. Keep your name or go anonymous.",
     icon: MessageCircleQuestion,
-    tone: "bg-violet text-white",
+    tone: "violet",
+  },
+  {
+    title: "Select a relevant topic",
+    body: "Pick from eight topic areas so the right people see it.",
+    icon: Compass,
+    tone: "amber",
   },
   {
     title: "Choose a mentor",
-    body: "See who knows the topic, how they answer and how quickly they reply. Then pick the person you trust.",
-    icon: UsersRound,
-    tone: "bg-midnight text-white",
+    body: "Pick someone you trust, or let us assign the best mentor for you.",
+    icon: UserRoundCheck,
+    tone: "bubblegum",
   },
   {
-    title: "Get an answer",
-    body: "Your mentor replies in writing or on video. Follow up, save it, and share it so the next person learns too.",
+    title: "Receive a video response",
+    body: "Your mentor records a real answer. We review it, publish it, and tell you.",
     icon: PlayCircle,
-    tone: "bg-cyan text-midnight",
+    tone: "cyan",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <Section labelledBy="how-title" className="bg-white">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.6fr] lg:gap-20">
-        <div>
-          <h2 id="how-title" className="text-3xl font-semibold leading-[1.1] text-ink sm:text-[2.75rem]">
-            How it works
-          </h2>
-          <p className="mt-4 max-w-sm text-lg leading-relaxed text-ink-muted">
-            Three steps from a question you&apos;ve been sitting on to an answer from someone who has been there.
-          </p>
-        </div>
-
-        <ol className="grid gap-10 sm:grid-cols-3 sm:gap-8">
-          {steps.map((step, index) => (
-            <li key={step.title}>
-              <Reveal delay={index * 0.08}>
-                <div className="flex items-center gap-4">
-                  <span className="font-display text-6xl font-semibold leading-none tracking-tighter text-line-strong">
-                    {index + 1}
-                  </span>
-                  <span className={cn("inline-flex size-11 items-center justify-center rounded-2xl", step.tone)}>
-                    <step.icon className="size-5" aria-hidden="true" />
+    <Section labelledBy="how-title" className="border-b-[3px] border-ink bg-paper">
+      <SectionHeading
+        id="how-title"
+        title="How it works"
+        description="From the question in your head to a video answer from someone who knows the subject."
+      />
+      <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, index) => (
+          <li key={step.title}>
+            <Reveal delay={index * 0.07} className="h-full">
+              <div className={cn("chunky flex h-full flex-col rounded-[1.75rem] p-6", toneSolid[step.tone])}>
+                <div className="flex items-start justify-between">
+                  <span className="font-display text-7xl font-black leading-[0.8] tracking-[-0.06em]">{index + 1}</span>
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl border-[2.5px] border-ink bg-paper text-ink">
+                    <step.icon className="size-6" strokeWidth={2.5} aria-hidden="true" />
                   </span>
                 </div>
-                <h3 className="mt-6 text-xl font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{step.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
+                <h3 className="mt-8 text-xl font-extrabold leading-tight tracking-[-0.03em]">{step.title}</h3>
+                <p className="mt-2 text-[0.9375rem] font-medium leading-snug opacity-90">{step.body}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

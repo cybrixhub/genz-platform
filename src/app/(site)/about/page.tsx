@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { MessageCircleQuestion, PlayCircle, UsersRound } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Container } from "@/components/ui/container";
+import { Sticker } from "@/components/ui/chip";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -8,39 +10,75 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 };
 
+const pillars = [
+  {
+    title: "Ask & answer",
+    body: "Ask the questions you can't ask anywhere else, and get answers from mentors who know the subject.",
+    icon: MessageCircleQuestion,
+    tone: "bg-violet text-paper",
+  },
+  {
+    title: "Watch & learn",
+    body: "A searchable library of video answers on faith, ideology, society, psychology and life.",
+    icon: PlayCircle,
+    tone: "bg-cyan text-ink",
+  },
+  {
+    title: "Discuss & discover",
+    body: "Moderated discussions where people disagree respectfully and explore different perspectives.",
+    icon: UsersRound,
+    tone: "bg-amber text-ink",
+  },
+];
+
 const principles = [
-  {
-    title: "Questions are welcome",
-    body: "There are no silly questions here. Curiosity is the point, and asking well is a skill we help people build.",
-  },
-  {
-    title: "Answers come from experience",
-    body: "Mentors are reviewed, named and accountable. You choose who answers you, based on what they know.",
-  },
-  {
-    title: "Depth over noise",
-    body: "No infinite feeds or rage-bait. We rank by helpfulness, and we design for thinking, not scrolling.",
-  },
+  "No genuine question is ignored.",
+  "Respectful disagreement. No harassment, hate speech or personal attacks.",
+  "Facts, opinions and interpretations are clearly separated.",
+  "Mentors have verifiable credentials or clearly stated experience.",
+  "No mentor speaks for the platform's official position.",
+  "Sensitive questions are handled with care and privacy.",
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title={`About ${siteConfig.name}`} description={siteConfig.tagline} />
-      <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1.2fr]">
-        <p className="max-w-xl text-xl leading-relaxed text-ink">
-          {siteConfig.name} is a knowledge and mentorship platform for students and young adults. It&apos;s a place to
-          ask the questions that school, search engines and group chats don&apos;t answer well, and to get a thoughtful
-          reply from someone who has been there.
-        </p>
-        <ul className="grid gap-4">
-          {principles.map((principle) => (
-            <li key={principle.title} className="rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-line">
-              <h2 className="text-xl font-semibold text-ink">{principle.title}</h2>
-              <p className="mt-2 leading-relaxed text-ink-muted">{principle.body}</p>
+      <PageHeader
+        title="Ask Freely. Think Deeply. Learn Better."
+        description="Young people today face real confusion about religion, ideologies, culture, society, psychology and the modern world. Ask GenZ is where those questions get thoughtful answers."
+        sticker={
+          <Sticker tone="bubblegum" tilt={-3}>
+            About {siteConfig.name}
+          </Sticker>
+        }
+      />
+      <Container className="py-14 sm:py-20">
+        <ul className="grid gap-6 md:grid-cols-3">
+          {pillars.map((pillar) => (
+            <li key={pillar.title} className={`chunky rounded-[1.75rem] p-7 ${pillar.tone}`}>
+              <pillar.icon className="size-9" strokeWidth={2.5} aria-hidden="true" />
+              <h2 className="mt-6 text-2xl font-black tracking-[-0.04em]">{pillar.title}</h2>
+              <p className="mt-2 font-medium leading-relaxed opacity-90">{pillar.body}</p>
             </li>
           ))}
         </ul>
+
+        <section aria-labelledby="principles-title" className="chunky-lg mt-14 rounded-[2rem] bg-paper p-7 sm:p-10">
+          <h2 id="principles-title" className="text-3xl font-black tracking-[-0.045em] sm:text-4xl">
+            How we keep it honest
+          </h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {principles.map((principle) => (
+              <li key={principle} className="rounded-2xl border-2 border-ink bg-cloud p-4 font-semibold leading-snug">
+                {principle}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-3xl text-ink-soft">
+            For mental health, medical and legal questions, our mentors explain what they can and point you to qualified
+            professionals when you need one.
+          </p>
+        </section>
       </Container>
     </>
   );

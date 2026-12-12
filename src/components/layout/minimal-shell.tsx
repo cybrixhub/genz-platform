@@ -1,31 +1,24 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { Container } from "@/components/ui/container";
+import { Chip } from "@/components/ui/chip";
 
-/**
- * Lightweight shell for auth screens and the not-yet-built portals.
- * Each portal gets its own full layout (sidebar, role guard) in later phases.
- */
+/** Shell for auth screens and portals that aren't built yet. */
 export function MinimalShell({ label, children }: { label?: string; children: ReactNode }) {
   return (
     <>
-      <header className="border-b border-line bg-cloud">
-        <Container className="flex h-[4.5rem] items-center justify-between">
+      <header className="px-3 pt-3 sm:px-5 sm:pt-4">
+        <div className="chunky mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between rounded-[1.4rem] bg-paper px-5">
           <div className="flex items-center gap-3">
             <Logo />
-            {label ? (
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-ink-muted ring-1 ring-line">
-                {label}
-              </span>
-            ) : null}
+            {label ? <Chip tone="amber">{label}</Chip> : null}
           </div>
-          <Link href="/" className="text-sm font-semibold text-ink-muted hover:text-ink">
+          <Link href="/" className="-mr-2 rounded-xl px-2 py-2.5 font-display text-sm font-bold hover:underline">
             Back to site
           </Link>
-        </Container>
+        </div>
       </header>
-      <main id="main" className="flex flex-1 items-start justify-center px-5 py-16 sm:py-24">
+      <main id="main" className="bg-grid flex flex-1 items-start justify-center px-5 py-14 sm:py-20">
         {children}
       </main>
     </>

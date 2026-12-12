@@ -4,63 +4,69 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "./container";
 import { cn } from "@/lib/utils";
 
-/** Vertical rhythm wrapper for homepage and listing sections. */
 export function Section({
-  id,
   className,
   children,
   labelledBy,
+  id,
 }: {
-  id?: string;
   className?: string;
   children: ReactNode;
   labelledBy?: string;
+  id?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("py-20 sm:py-28", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn("py-16 sm:py-24", className)}>
       <Container>{children}</Container>
     </section>
   );
 }
 
-/** Heading block: title, optional description, optional "see all" link. */
 export function SectionHeading({
   id,
   title,
   description,
   action,
+  sticker,
   className,
+  tone = "dark",
 }: {
   id: string;
   title: string;
   description?: string;
   action?: { label: string; href: string };
+  sticker?: ReactNode;
   className?: string;
+  tone?: "dark" | "light";
 }) {
   return (
-    <div className={cn("mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between", className)}>
-      <div className="max-w-2xl">
-        <h2 id={id} className="text-3xl font-semibold leading-[1.1] text-ink sm:text-[2.75rem]">
+    <div className={cn("mb-10 flex flex-col gap-6 sm:mb-14 md:flex-row md:items-end md:justify-between", className)}>
+      <div className="max-w-3xl">
+        {sticker ? <div className="mb-5">{sticker}</div> : null}
+        <h2
+          id={id}
+          className={cn(
+            "text-[clamp(2rem,5vw,3.5rem)] font-black leading-[0.95] tracking-[-0.04em]",
+            tone === "dark" ? "text-ink" : "text-paper",
+          )}
+        >
           {title}
         </h2>
-        {description ? <p className="mt-4 text-lg leading-relaxed text-ink-muted">{description}</p> : null}
+        {description ? (
+          <p className={cn("mt-5 max-w-xl text-lg leading-relaxed", tone === "dark" ? "text-ink-muted" : "text-paper/75")}>
+            {description}
+          </p>
+        ) : null}
       </div>
       {action ? (
         <Link
           href={action.href}
-          className="group inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold text-violet-700 hover:text-violet"
+          className="chunky-sm press inline-flex shrink-0 items-center gap-1.5 self-start rounded-2xl bg-paper px-4 py-2.5 font-display text-sm font-bold text-ink md:self-auto"
         >
           {action.label}
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
+          <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2.75} />
         </Link>
       ) : null}
     </div>
   );
-}
-
-export function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="mb-4 text-sm font-semibold text-violet-700">{children}</p>;
 }

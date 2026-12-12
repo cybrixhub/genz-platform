@@ -1,6 +1,5 @@
 import type { NavItem } from "@/types";
 
-/** Primary navigation shown in the public navbar. */
 export const mainNav: NavItem[] = [
   { label: "Explore", href: "/topics" },
   { label: "Mentors", href: "/mentors" },
@@ -11,7 +10,8 @@ export const mainNav: NavItem[] = [
 export const authNav = {
   login: { label: "Log in", href: "/login" },
   register: { label: "Create account", href: "/register" },
-  ask: { label: "Ask a question", href: "/questions/ask" },
+  ask: { label: "Ask a Question", href: "/questions/ask" },
+  mentorLogin: { label: "Mentor login", href: "/mentor" },
 } as const;
 
 export const footerNav: { title: string; links: NavItem[] }[] = [
@@ -19,22 +19,25 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     title: "Platform",
     links: [
       { label: "Explore topics", href: "/topics" },
-      { label: "Find a mentor", href: "/mentors" },
-      { label: "Browse questions", href: "/questions" },
-      { label: "Ask a question", href: "/questions/ask" },
+      { label: "Mentors", href: "/mentors" },
+      { label: "Questions", href: "/questions" },
+      { label: "Ask a Question", href: "/questions/ask" },
     ],
   },
   {
-    title: "Account",
+    title: "Accounts",
     links: [
       { label: "Log in", href: "/login" },
       { label: "Create account", href: "/register" },
-      { label: "Your dashboard", href: "/dashboard" },
-      { label: "Mentor portal", href: "/mentor" },
+      { label: "Mentor login", href: "/mentor" },
     ],
   },
   {
-    title: "Company",
-    links: [{ label: "About", href: "/about" }],
+    title: "Ask GenZ",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+    ],
   },
 ];
