@@ -161,6 +161,115 @@ join public.questions q on q.id = m.question_id
 group by q.id;
 
 -- -----------------------------------------------------------------------------
+-- Anonymity holds for staff too
+--
+-- changed_by keeps the real account for the audit trail but is never granted to
+-- clients. Staff read changed_by_kind (who acted, by role) and public_changed_by,
+-- which is null when the actor is an anonymous asker.
+-- -----------------------------------------------------------------------------
+
+create type public.status_actor as enum ('asker', 'mentor', 'staff', 'system');
+
+alter table public.question_status_history
+  add column changed_by_kind   public.status_actor not null default 'system',
+  add column public_changed_by uuid references public.profiles (id) on delete set null;
+
+revoke select on public.question_status_history from authenticated;
+grant select (id, question_id, from_status, to_status, changed_by_kind, public_changed_by, created_at)
+  on public.question_status_history to authenticated;
+
+-- Same workflow as before, plus the two client-safe columns.
+create or replace function private.track_question_status()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  actor uuid := auth.uid();
+  kind  public.status_actor;
+begin
+  if tg_op = 'UPDATE' and new.status is not distinct from old.status then
+    return null;
+  end if;
+
+  -- Askers only ever submit or close. Any other step by the same person was taken
+  -- as mentor or staff, and calling it 'asker' would give them away.
+  kind := case
+    when actor is null then 'system'
+    when actor = new.author_id and (tg_op = 'INSERT' or new.status = 'closed') then 'asker'
+    when private.is_moderator() then 'staff'
+    else 'mentor'
+  end;
+
+  insert into public.question_status_history
+    (question_id, from_status, to_status, changed_by, changed_by_kind, public_changed_by)
+  values
+    (new.id, case when tg_op = 'UPDATE' then old.status end, new.status, actor, kind,
+     case when kind = 'asker' and new.is_anonymous then null else actor end);
+
+  if tg_op = 'UPDATE' and new.author_id is distinct from actor then
+    perform private.notify(
+      new.author_id,
+      'question_status',
+      new.code || ': ' || private.status_label(new.status),
+      new.title,
+      new.id
+    );
+  end if;
+  return null;
+end;
+$$;
+
+-- Only the asker decides whether a question is anonymous. Otherwise an admin
+-- could switch it off and read public_author_id.
+-- Runs as the caller (not security definer) so is_api_request() sees the client role.
+create or replace function private.keep_anonymity()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if private.is_api_request() and old.author_id is distinct from auth.uid() then
+    raise exception 'Only the asker can change whether a question is anonymous.' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger questions_a_keep_anonymity
+  before update on public.questions
+  for each row
+  when (new.is_anonymous is distinct from old.is_anonymous)
+  execute function private.keep_anonymity();
+
+-- A question can turn anonymous after its asker has already acted. Hide the
+-- asker on those earlier messages and status changes too.
+create or replace function private.hide_anonymous_asker()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  update public.question_messages
+  set public_sender_id = null
+  where question_id = new.id and sender_kind = 'asker';
+
+  update public.question_status_history
+  set public_changed_by = null
+  where question_id = new.id and changed_by_kind = 'asker';
+  return null;
+end;
+$$;
+
+create trigger questions_hide_anonymous_asker
+  after update on public.questions
+  for each row
+  when (new.is_anonymous and not old.is_anonymous)
+  execute function private.hide_anonymous_asker();
+
+-- -----------------------------------------------------------------------------
 -- Content management
 -- -----------------------------------------------------------------------------
 

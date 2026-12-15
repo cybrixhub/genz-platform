@@ -45,6 +45,7 @@ member asks ─► submitted ─► under_review ─► assigned ─► accepted
 ## Privacy rules built into the schema
 
 - **Anonymous means anonymous.** `questions.author_id` is never granted to clients. They read `public_author_id`, which is null for anonymous questions, or use the `question_feed` and `my_questions` views. Clients must select explicit columns from `questions` and never use `*`.
+- **Anonymous to staff too.** `question_status_history.changed_by` keeps the real account for the audit trail but is never granted to clients. Staff read `changed_by_kind` and `public_changed_by`, which is null for an anonymous asker. Only the asker can change `is_anonymous`. Anyone with the Supabase dashboard or the service key can still see the real account, so keep that access to the project owner.
 - **Questions stay private until an admin reviews them** and sets `is_public`.
 - **Mentor isolation.** A mentor sees only their own assignments, admin notes, drafts and feedback. They see only the questions assigned to them, plus public ones.
 - **Admin feedback is never public.** It is cleared from a video when it is published; the audit log keeps it.
@@ -129,7 +130,7 @@ Migration `20261211120400_conversations_content.sql`.
 - `audience = 'staff'`: assigned mentors and admins only. Askers can never read or post these.
 - Mentors who declined (or were cancelled) lose access. Other members never see a thread.
 - Clients always post as themselves; the database decides `sender_kind` (asker, mentor or admin).
-- The real `sender_id` is never granted to clients. `public_sender_id` is null for an anonymous asker, so a mentor never learns who asked.
+- The real `sender_id` is never granted to clients. `public_sender_id` is null for an anonymous asker, so a mentor never learns who asked. Turning a question anonymous later also clears it on earlier messages.
 - Closed questions only accept messages from admins. Only admins can delete messages, and deletions are audited.
 - New messages notify the asker (unless staff-only) and the active mentors.
 
@@ -140,4 +141,4 @@ Migration `20261211120400_conversations_content.sql`.
 - Subtopics, discussions, live sessions and testimonials. Drafts (`is_published = false`) stay hidden from the public.
 - Every content change from the app is written to `audit_log` as `content.insert`, `content.update` or `content.delete`.
 
-Tests: 29 new pgTAP checks in `supabase/tests/database/access.test.sql` (107 in total).
+Tests: 37 new pgTAP checks in `supabase/tests/database/access.test.sql` (115 in total).

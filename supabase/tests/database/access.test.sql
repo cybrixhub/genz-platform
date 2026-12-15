@@ -7,7 +7,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(107);
+select plan(115);
 
 -- -----------------------------------------------------------------------------
 -- Helpers and fixtures (as postgres, with no user JWT = trusted backend)
@@ -616,6 +616,71 @@ select is(
 delete from public.question_messages where question_id = (select v from ids where k = 'q2');
 select is((select count(*)::int from public.question_messages where question_id = (select v from ids where k = 'q2')), 1,
           'Only admins can delete messages');
+
+-- q3: Mira asks under her name, posts, then makes the question anonymous.
+select pg_temp.login('c0000000-0000-4000-8000-000000000001');   -- Mira
+
+insert into public.questions (category_id, subcategory_id, title)
+values ((select v from ids where k = 'faith'), (select v from ids where k = 'doubts'), 'Can I hide my name after asking?');
+reset role;
+insert into ids select 'q3', id from public.questions where title = 'Can I hide my name after asking?';
+set local role authenticated;
+
+insert into public.question_messages (question_id, body)
+values ((select v from ids where k = 'q3'), 'One more detail about my question.');
+
+select is(
+  (select public_sender_id from public.question_messages where question_id = (select v from ids where k = 'q3')),
+  (select v from ids where k = 'mira'),
+  'A named asker is shown in their conversation'
+);
+
+update public.questions set is_anonymous = true where id = (select v from ids where k = 'q3');
+
+select is(
+  (select public_sender_id from public.question_messages where question_id = (select v from ids where k = 'q3')),
+  null::uuid,
+  'Turning a question anonymous hides the asker on earlier messages'
+);
+
+select is(
+  (select public_changed_by from public.question_status_history where question_id = (select v from ids where k = 'q3')),
+  null::uuid,
+  'Turning a question anonymous hides the asker in the status history'
+);
+
+select pg_temp.login('c0000000-0000-4000-8000-000000000006');   -- Ada (admin)
+
+select throws_ok($$ select changed_by from public.question_status_history $$, '42501', null,
+                 'Staff cannot read the real account behind a status change');
+
+select is(
+  (select changed_by_kind::text || '/' || coalesce(public_changed_by::text, 'hidden') from public.question_status_history
+   where question_id = (select v from ids where k = 'q1') order by id limit 1),
+  'asker/hidden',
+  'Staff see that the asker acted, not who the asker is'
+);
+
+select throws_ok(
+  $$ update public.questions set is_anonymous = false where id = (select v from ids where k = 'q1') $$,
+  '42501', null, 'Admins cannot switch off a question''s anonymity'
+);
+
+select is(
+  (select public_changed_by from public.question_status_history
+   where question_id = (select v from ids where k = 'q1') and changed_by_kind = 'staff' order by id limit 1),
+  (select v from ids where k = 'ada'),
+  'Staff actions still show who took them'
+);
+
+reset role;
+select is(
+  (select changed_by from public.question_status_history
+   where question_id = (select v from ids where k = 'q1') order by id limit 1),
+  (select v from ids where k = 'mira'),
+  'The audit trail still records the real account'
+);
+set local role authenticated;
 
 -- -----------------------------------------------------------------------------
 -- Content management (admins only)
