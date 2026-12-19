@@ -75,6 +75,8 @@ export const adminPages: DashboardPage[] = [
       { label: "Assignments", id: "assignments", icon: "inbox" },
       { label: "Video review", id: "videos", icon: "clapperboard" },
       { label: "Mentors", id: "mentors", icon: "usersRound" },
+      { label: "Applications", id: "applications", icon: "clipboardCheck" },
+      { label: "Accounts", id: "members", icon: "userRound" },
       { label: "Reports", id: "reports", icon: "flag" },
       { label: "Audit log", id: "audit", icon: "history" },
     ],

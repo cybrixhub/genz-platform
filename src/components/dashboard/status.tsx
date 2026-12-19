@@ -34,16 +34,10 @@ export function StatusTracker({ status, className }: { status: QuestionStatus; c
         className="flex gap-1"
       >
         {Array.from({ length: QUESTION_STEPS }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              "h-2.5 flex-1 rounded-full border-2 border-ink",
-              i < done ? (done === QUESTION_STEPS ? "bg-violet" : "bg-amber") : "bg-paper",
-            )}
-          />
+          <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < done ? "bg-brand" : "bg-line")} />
         ))}
       </div>
-      <p className="mt-1.5 text-xs font-bold text-ink-muted">
+      <p className="mt-1.5 text-xs font-semibold text-ink-muted">
         {closed ? "Closed" : `Step ${step} of ${QUESTION_STEPS}`}
       </p>
     </div>
@@ -53,19 +47,19 @@ export function StatusTracker({ status, className }: { status: QuestionStatus; c
 /** Vertical history of a question's status changes. */
 export function StatusTimeline({ history }: { history: StatusEvent[] }) {
   return (
-    <ol className="relative grid gap-4 before:absolute before:bottom-2 before:left-[0.6875rem] before:top-2 before:w-0.5 before:bg-ink/20">
+    <ol className="relative grid gap-4 before:absolute before:bottom-2 before:left-[0.6875rem] before:top-2 before:w-0.5 before:bg-line">
       {[...history].reverse().map((event, index) => (
         <li key={event.status + event.at} className="relative flex gap-3">
           <span
             className={cn(
-              "relative z-10 inline-flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-ink",
-              index === 0 ? "bg-amber" : "bg-paper",
+              "relative z-10 inline-flex size-6 shrink-0 items-center justify-center rounded-full border",
+              index === 0 ? "border-brand bg-brand text-paper" : "border-line bg-paper text-ink-muted",
             )}
           >
-            <Check className="size-3" strokeWidth={3.5} aria-hidden="true" />
+            <Check className="size-3" aria-hidden="true" />
           </span>
           <div className="min-w-0 pt-0.5">
-            <p className="text-sm font-bold leading-tight">{questionStatus[event.status].label}</p>
+            <p className="text-sm font-semibold leading-tight">{questionStatus[event.status].label}</p>
             <time dateTime={event.at} className="text-xs text-ink-muted">
               {formatDateTime(event.at)}
             </time>
@@ -82,21 +76,23 @@ const VIDEO_FLOW: VideoStatus[] = ["draft", "submitted", "under_review", "approv
 export function VideoFlow({ status }: { status: VideoStatus }) {
   const current = status === "rejected" ? 0 : VIDEO_FLOW.indexOf(status);
   return (
-    <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.6875rem] font-bold" aria-label="Video workflow">
+    <ol className="flex flex-wrap items-center gap-1 text-xs font-medium" aria-label="Video workflow">
       {VIDEO_FLOW.map((step, i) => (
         <li key={step} className="flex items-center gap-1.5">
           <span
             aria-current={i === current ? "step" : undefined}
             className={cn(
-              "rounded-full border-2 px-2 py-px",
-              i < current && "border-ink bg-ink text-paper",
-              i === current && (status === "rejected" ? "border-ink bg-bubblegum" : "border-ink bg-amber"),
-              i > current && "border-ink/25 text-ink-muted",
+              "rounded-full border px-2 py-px",
+              i < current && "border-line bg-cloud text-ink-soft",
+              i === current &&
+                (status === "rejected"
+                  ? "border-live-soft bg-live-soft text-live"
+                  : "border-brand-soft bg-brand-soft text-brand-deep"),
+              i > current && "border-line text-ink-muted",
             )}
           >
             {i === current && status === "rejected" ? "Changes requested" : videoStatus[step].label}
           </span>
-          {i < VIDEO_FLOW.length - 1 ? <span aria-hidden="true" className="text-ink/30">→</span> : null}
         </li>
       ))}
     </ol>

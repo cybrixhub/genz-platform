@@ -1,39 +1,27 @@
-import type { CSSProperties } from "react";
-import { BadgeCheck, EyeOff, Play, ShieldCheck, Video } from "lucide-react";
+import { BadgeCheck, CheckCheck, EyeOff, Play } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Avatar } from "@/components/ui/avatar";
-import { Chip, Sticker } from "@/components/ui/chip";
 
-const tilt = (deg: number, delay: number) =>
-  ({ "--tilt": `${deg}deg`, rotate: `${deg}deg`, animationDelay: `${delay}ms` }) as CSSProperties;
-
-/** Hero: oversized headline + a sticker collage of the ask → mentor → video loop. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="bg-grid relative overflow-hidden">
-      <Container className="grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:pb-28 lg:pt-20">
+    <section aria-labelledby="hero-title" className="bg-grid border-b-2 border-ink bg-paper">
+      <Container className="grid items-center gap-12 py-10 sm:py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:py-20">
         <div>
-          <Sticker tone="amber" tilt={-4}>
-            No question is too deep
-          </Sticker>
-
           <h1
             id="hero-title"
-            className="mt-8 text-[clamp(2.6rem,7.4vw,6.25rem)] font-black leading-[0.92] tracking-[-0.055em] text-ink"
+            className="text-[clamp(2.25rem,6.2vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] xl:text-[3.9rem]"
           >
-            Your Questions Deserve{" "}
-            <span className="chunky mt-3 inline-block -rotate-2 rounded-[1.25rem] bg-violet px-4 pb-3 pt-1.5 text-paper">
-              Better Answers.
+            Your questions deserve{" "}
+            <span className="pop-lg mt-2 inline-block -rotate-2 rounded-[1.1rem] bg-brand px-3.5 pb-2 pt-1 text-paper">
+              better answers.
             </span>
           </h1>
-
-          <p className="mt-8 max-w-xl text-lg font-medium leading-relaxed text-ink-soft sm:text-xl">
-            Ask what you can&apos;t ask anywhere else: about faith, ideologies, society, psychology and life. Choose a
-            mentor, and get a real video answer.
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
+            Ask about faith, society, psychology or life, the way you&apos;d text a friend. A mentor who knows the
+            subject answers on video.
           </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <div className="mt-7 grid gap-3 sm:flex">
             <ButtonLink href="/questions/ask" size="lg">
               Ask a Question
             </ButtonLink>
@@ -41,94 +29,88 @@ export function Hero() {
               Explore Topics
             </ButtonLink>
           </div>
-
-          <ul className="mt-9 flex flex-wrap gap-2.5 text-sm font-bold">
-            <li className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-1">
-              <EyeOff className="size-4" strokeWidth={2.75} aria-hidden="true" /> Ask anonymously
-            </li>
-            <li className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-1">
-              <ShieldCheck className="size-4" strokeWidth={2.75} aria-hidden="true" /> Verified mentors
-            </li>
-            <li className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-1">
-              <Video className="size-4" strokeWidth={2.75} aria-hidden="true" /> Video answers
-            </li>
-          </ul>
+          <p className="mt-5 flex items-center gap-2 text-sm text-ink-muted">
+            <EyeOff className="size-4 shrink-0" aria-hidden="true" />
+            Ask anonymously and your name is never shown.
+          </p>
         </div>
-
-        <HeroCollage />
+        <HeroChat />
       </Container>
     </section>
   );
 }
 
-function HeroCollage() {
+/**
+ * The product in one picture: a question, a mentor's reply, a video answer.
+ * Messages arrive one by one on large screens; on phones the chat sits below
+ * the fold, so it is simply there.
+ */
+function HeroChat() {
+  const step = (ms: number) => ({ animationDelay: `${ms}ms` });
   return (
-    <figure className="relative mx-auto w-full max-w-[32rem] lg:mr-0">
+    <figure className="relative mx-auto w-full max-w-[27rem] lg:mr-2">
       <figcaption className="sr-only">
-        Example: an anonymous question about the existence of God is accepted by a mentor and answered with a
-        published video.
+        Example chat: someone anonymously asks why there is suffering if God exists. A mentor replies
+        and sends a twelve-minute video answer.
       </figcaption>
-
-      <div aria-hidden="true" className="relative grid gap-5 pb-4">
-        {/* 1. The question */}
-        <div className="chunky-lg animate-pop rounded-[1.75rem] bg-paper p-6" style={tilt(-2.5, 0)}>
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-ink-muted">
-              <span className="inline-flex size-8 items-center justify-center rounded-full border-2 border-ink bg-cloud">
-                <EyeOff className="size-4 text-ink" strokeWidth={2.75} />
-              </span>
-              Anonymous asked
-            </span>
-            <Chip tone="violet">Faith</Chip>
-          </div>
-          <p className="mt-4 font-display text-[1.45rem] font-black leading-[1.08] tracking-[-0.035em] sm:text-[1.65rem]">
-            If God exists, why is there so much suffering?
-          </p>
-          <p className="mt-4 text-xs font-bold text-ink-muted">Question ID AG-10482</p>
-        </div>
-
-        {/* 2. Mentor accepts */}
-        <div
-          className="chunky ml-auto flex w-[88%] animate-pop items-center gap-3 rounded-[1.5rem] bg-amber p-4"
-          style={tilt(3, 200)}
-        >
-          <Avatar name="Usman Farooq" tone="paper" size="md" />
+      <span
+        aria-hidden="true"
+        className="pop absolute -left-3 -top-4 z-10 -rotate-6 rounded-full bg-amber px-3.5 py-1.5 text-sm font-semibold sm:-left-6"
+      >
+        No question is too deep
+      </span>
+      <div aria-hidden="true" className="pop-lg overflow-hidden rounded-[1.75rem] bg-wall">
+        <div className="flex items-center gap-3 border-b-2 border-ink bg-ink px-4 py-3 pt-5 text-paper">
+          <Avatar name="Mentor" tone="violet" />
           <div className="min-w-0">
-            <p className="flex items-center gap-1 font-display text-base font-extrabold">
-              Dr. Usman Farooq
-              <BadgeCheck className="size-4 shrink-0" strokeWidth={2.75} />
+            <p className="flex items-center gap-1 font-semibold leading-tight">
+              Your mentor
+              <BadgeCheck className="size-4 shrink-0" />
             </p>
-            <p className="text-sm font-semibold">accepted your question</p>
+            <p className="text-sm text-paper/80">Verified by Ask GenZ</p>
           </div>
         </div>
 
-        {/* 3. Video answer */}
-        <div
-          className="chunky-lg flex w-[92%] animate-pop items-center gap-4 rounded-[1.75rem] bg-ink p-5 text-paper"
-          style={tilt(-1.5, 400)}
-        >
-          <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-full border-[2.5px] border-paper bg-cyan text-ink">
-            <Play className="ml-1 size-7 fill-current" />
-          </span>
-          <div>
-            <p className="font-display text-lg font-extrabold leading-tight">Video answer published</p>
-            <p className="mt-1 text-sm font-semibold text-paper/70">12:34 · 18.4k views</p>
+        <div className="flex flex-col gap-2.5 px-3.5 py-5 text-[0.9375rem] leading-snug sm:px-4">
+          <p className="mb-1 self-center rounded-lg bg-paper/80 px-3 py-1 text-xs text-ink-muted">
+            You&apos;re asking anonymously
+          </p>
+          <div className="bubble-out max-w-[82%] self-end px-3.5 py-2.5">
+            If God exists, why is there so much suffering in the world?
+            <Stamp time="21:04" read />
+          </div>
+          <div className="bubble-in max-w-[82%] lg:animate-message self-start px-3.5 py-2.5" style={step(400)}>
+            You&apos;re allowed to ask that. People have for thousands of years. Let me answer it properly.
+            <Stamp time="21:16" />
+          </div>
+          <div className="bubble-in w-[82%] lg:animate-message self-start p-1.5" style={step(800)}>
+            <div className="flex aspect-video flex-col justify-between rounded-[0.8rem] bg-indigo-deep p-3 text-paper">
+              <span className="self-end text-xs">12:34</span>
+              <span className="inline-flex size-12 items-center justify-center self-center rounded-full bg-paper/20">
+                <Play className="ml-0.5 size-5 fill-current" />
+              </span>
+              <span className="text-sm font-semibold">If God exists, why suffering?</span>
+            </div>
+            <div className="flow-root px-2 pb-1 pt-1.5">
+              Your video answer
+              <Stamp time="18:30" />
+            </div>
+          </div>
+          <div className="bubble-out max-w-[82%] lg:animate-message self-end px-3.5 py-2.5" style={step(1200)}>
+            Nobody ever explained it like this. Thank you
+            <Stamp time="18:52" read />
           </div>
         </div>
-
-        <span
-          className="chunky-sm absolute -right-3 bottom-12 hidden animate-pop rounded-full bg-bubblegum px-3 py-1.5 font-display text-xs font-extrabold sm:inline-flex"
-          style={tilt(-8, 600)}
-        >
-          8 big topics
-        </span>
-        <span
-          className="chunky-sm absolute -top-5 left-8 animate-pop rounded-full bg-cyan px-3 py-1.5 font-display text-xs font-extrabold"
-          style={tilt(6, 700)}
-        >
-          ask anything
-        </span>
       </div>
     </figure>
+  );
+}
+
+function Stamp({ time, read = false }: { time: string; read?: boolean }) {
+  return (
+    <span className="float-right ml-3 mt-1.5 inline-flex items-center gap-1 text-[0.6875rem] leading-none text-ink-muted">
+      {time}
+      {read ? <CheckCheck className="size-4 text-tick" /> : null}
+    </span>
   );
 }

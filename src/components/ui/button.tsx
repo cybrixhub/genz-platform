@@ -2,23 +2,23 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "amber" | "ink" | "paper";
+type Variant = "primary" | "soft" | "paper";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "chunky-sm press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-bold tracking-tight disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold disabled:pointer-events-none disabled:opacity-50";
 
+// Primary and paper buttons carry the bold recipe; soft stays quiet for in-panel actions.
 const variants: Record<Variant, string> = {
-  primary: "bg-violet text-paper",
-  amber: "bg-amber text-ink",
-  ink: "bg-ink text-paper",
-  paper: "bg-paper text-ink",
+  primary: "pop press bg-brand text-paper hover:bg-brand-deep",
+  soft: "bg-brand-soft text-brand-deep transition-colors hover:bg-brand-soft/70",
+  paper: "pop press bg-paper text-ink hover:bg-cloud",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-[0.8125rem]",
-  md: "h-12 px-5 text-sm",
-  lg: "h-14 px-7 text-base",
+  sm: "h-10 px-4 text-sm",
+  md: "h-11 px-5 text-sm",
+  lg: "h-[3.25rem] px-7 text-base",
 };
 
 export function buttonStyles({

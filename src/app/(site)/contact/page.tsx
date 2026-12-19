@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <Container className="bg-grid flex justify-center py-14 sm:py-20">
+    <Container className="flex justify-center py-8 sm:py-14">
       <PhaseNotice
         phase="the accounts release"
         title="Contact us"

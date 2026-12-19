@@ -1,6 +1,6 @@
 /**
  * Domain types, aligned with the Ask GenZ requirements document.
- * The data layer (src/lib/data) returns these; Supabase replaces mock data later.
+ * The data layer (src/lib/data) maps Supabase rows into these shapes.
  */
 
 export type ID = string;
@@ -13,7 +13,7 @@ export interface NavItem {
   href: string;
 }
 
-/** Visual tone used for chunky colour blocks. */
+/** Visual tone key for people and topics; the look lives in lib/tones.ts. */
 export type Tone = "violet" | "cyan" | "amber" | "bubblegum" | "ink" | "paper";
 
 export type CategoryIcon =
@@ -52,6 +52,8 @@ export interface Mentor {
   publishedVideos: number;
   verified: boolean;
   tone: Tone;
+  /** Profile picture (https), or null for initials. */
+  avatarUrl: string | null;
 }
 
 /** Question lifecycle (section 5). */
@@ -84,16 +86,29 @@ export interface Question {
   askedAt: string;
 }
 
+/** A public question with its published answers, for the question page. */
+export interface QuestionDetail extends Question {
+  body: string;
+  answers: VideoAnswer[];
+}
+
 export interface VideoAnswer {
   id: ID;
+  /** The answered question's slug: the video lives on its page. */
   slug: string;
   title: string;
+  description: string;
   mentorName: string;
+  mentorSlug: string | null;
   categorySlug: string;
-  durationSeconds: number;
+  durationSeconds: number | null;
   views: number;
   tone: Tone;
   publishedAt: string;
+  /** 11-character YouTube ID, or null when the link isn't a YouTube video. */
+  youtubeId: string | null;
+  questionCode: string;
+  questionTitle: string;
 }
 
 export interface Discussion {
@@ -156,15 +171,18 @@ export interface Stat {
 
 export interface AppNotification {
   id: ID;
+  kind: string;
   title: string;
   body: string;
   at: string;
   read: boolean;
+  questionId: string | null;
 }
 
 /** A question as its asker sees it on the dashboard. */
 export interface MemberQuestion {
   id: ID;
+  slug: string;
   code: string;
   title: string;
   categorySlug: string;
@@ -183,11 +201,22 @@ export interface MemberDashboard {
   savedVideos: VideoAnswer[];
   followedMentors: Mentor[];
   interests: string[];
+  /** The member's latest mentor application, if they applied. */
+  mentorApplication: {
+    status: ApplicationStatus;
+    title: string;
+    submittedAt: string;
+    reviewedAt: string | null;
+    reviewNote: string | null;
+  } | null;
+  /** A section that couldn't load, with the reason, shown in place of its content. */
+  sectionErrors: Partial<Record<"saved" | "following" | "application", string>>;
 }
 
 /** One assignment, as the assigned mentor sees it. */
 export interface MentorAssignment {
   id: ID;
+  questionId: ID;
   code: string;
   title: string;
   excerpt: string;
@@ -195,15 +224,21 @@ export interface MentorAssignment {
   subtopic: string;
   status: AssignmentStatus;
   priority: Priority;
-  dueAt: string;
+  dueAt: string | null;
   assignedAt: string;
   adminNote: string | null;
+  /** Set once the mentor has started a video for this question. */
+  videoId: ID | null;
 }
 
 export interface MentorVideo {
   id: ID;
+  questionId: ID;
+  questionSlug: string;
   code: string;
   title: string;
+  description: string;
+  videoUrl: string | null;
   status: VideoStatus;
   reviewNote: string | null;
   updatedAt: string;
@@ -213,7 +248,10 @@ export interface MentorVideo {
 
 export interface MentorDashboard {
   user: DashboardUser;
-  mentor: Mentor;
+  /** Null until an admin creates the mentor profile. */
+  mentor: Mentor | null;
+  /** Short bio from the account profile. */
+  bio: string;
   stats: Stat[];
   performance: Stat[];
   assignments: MentorAssignment[];
@@ -225,6 +263,8 @@ export interface ReviewItem {
   id: ID;
   code: string;
   title: string;
+  excerpt: string;
+  isPublic: boolean;
   categorySlug: string;
   subtopic: string;
   askedBy: string | null;
@@ -235,12 +275,14 @@ export interface ReviewItem {
 }
 
 export interface AssignmentTrack {
+  /** The question's ID. */
   id: ID;
   code: string;
   title: string;
-  dueAt: string;
+  dueAt: string | null;
   priority: Priority;
-  mentors: { name: string; status: AssignmentStatus }[];
+  status: QuestionStatus;
+  mentors: { assignmentId: ID; mentorId: ID; name: string; status: AssignmentStatus; declineReason: string | null }[];
 }
 
 export interface VideoReviewItem {
@@ -249,8 +291,12 @@ export interface VideoReviewItem {
   title: string;
   mentorName: string;
   status: VideoStatus;
-  durationSeconds: number;
+  durationSeconds: number | null;
   submittedAt: string;
+  description: string;
+  youtubeId: string | null;
+  videoUrl: string | null;
+  questionTitle: string;
 }
 
 export interface MentorRow {
@@ -261,11 +307,17 @@ export interface MentorRow {
   verified: boolean;
   active: number;
   published: number;
-  avgResponseHours: number;
+  /** null until the mentor has answered an assignment. */
+  avgResponseHours: number | null;
+  listed: boolean;
+  slug: string;
+  /** false while a super admin has paused this mentor (role back to member). */
+  isActive: boolean;
 }
 
 export interface ReportItem {
   id: ID;
+  targetType: string;
   target: string;
   reason: string;
   reportedAt: string;
@@ -289,6 +341,43 @@ export interface AdminDashboard {
   audit: AuditItem[];
   byStatus: { status: QuestionStatus; count: number }[];
   byCategory: { categorySlug: string; count: number }[];
+  /** Only super admins review mentor applications. */
+  canReviewApplications: boolean;
+  applications: MentorApplicationItem[];
+  members: MemberRow[];
+  /** Mentors an admin can assign, with their topics. */
+  mentorOptions: { id: ID; name: string; categorySlugs: string[]; listed: boolean }[];
+}
+
+export type ApplicationStatus = "pending" | "approved" | "rejected";
+
+export interface MentorApplicationItem {
+  id: ID;
+  applicantName: string;
+  applicantHandle: string | null;
+  applicantTone: Tone;
+  applicantRole: UserRole;
+  email: string | null;
+  title: string;
+  qualifications: string;
+  statement: string;
+  socials: { label: string; url: string }[];
+  categorySlugs: string[];
+  submittedAt: string;
+  status: ApplicationStatus;
+  reviewNote: string | null;
+  reviewedAt: string | null;
+  reviewerName: string | null;
+}
+
+export interface MemberRow {
+  id: ID;
+  name: string;
+  handle: string | null;
+  role: UserRole;
+  tone: Tone;
+  joinedAt: string;
+  onboarded: boolean;
 }
 
 /* Conversations (question_messages) and content management (site_blocks). */
@@ -305,6 +394,8 @@ export interface ThreadMessage {
   audience: MessageAudience;
   body: string;
   at: string;
+  /** Written by the person viewing the thread. */
+  mine: boolean;
 }
 
 export interface ConversationThread {
@@ -320,6 +411,8 @@ export interface ConversationThread {
   mentors: { name: string; tone: Tone; status: AssignmentStatus }[];
   messages: ThreadMessage[];
   unread: number;
+  /** Newest activity, for sorting the chat list. */
+  lastAt: string;
 }
 
 export interface SiteBlock {

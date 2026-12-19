@@ -1,6 +1,5 @@
-import { Hammer } from "lucide-react";
+import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Sticker } from "@/components/ui/chip";
 
 /**
  * Honest placeholder for screens that are designed but not built yet.
@@ -22,24 +21,19 @@ export function PhaseNotice({
   backLabel?: string;
 }) {
   return (
-    <div className="chunky-lg w-full max-w-2xl rounded-[2rem] bg-paper p-7 sm:p-10">
-      <Sticker tone="amber" tilt={-3}>
-        <Hammer className="size-4" strokeWidth={2.75} aria-hidden="true" />
-        Coming in {phase}
-      </Sticker>
-      <h2 className="mt-7 text-3xl font-black leading-[1.02] tracking-[-0.045em] sm:text-4xl">{title}</h2>
-      <p className="mt-4 text-lg leading-relaxed text-ink-soft">{description}</p>
-
-      <h3 className="mt-8 font-display text-sm font-extrabold">What you&apos;ll get here</h3>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+    <div className="card w-full max-w-xl rounded-2xl bg-paper p-6 sm:p-9">
+      <h1 className="text-[1.75rem] font-bold leading-tight sm:text-3xl">{title}</h1>
+      <p className="mt-3 text-lg leading-relaxed text-ink-soft">{description}</p>
+      <h2 className="mt-7 text-base font-semibold">Coming with {phase}</h2>
+      <ul className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {planned.map((item) => (
-          <li key={item} className="rounded-xl border-2 border-ink bg-cloud px-3 py-2 text-sm font-semibold">
+          <li key={item} className="flex gap-2 text-[0.9375rem] leading-snug">
+            <Check className="mt-px size-[1.125rem] shrink-0 text-brand" aria-hidden="true" />
             {item}
           </li>
         ))}
       </ul>
-
-      <ButtonLink href={backHref} variant="paper" className="mt-10">
+      <ButtonLink href={backHref} variant="paper" className="mt-8">
         {backLabel}
       </ButtonLink>
     </div>

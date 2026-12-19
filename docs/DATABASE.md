@@ -73,6 +73,8 @@ member asks ─► submitted ─► under_review ─► assigned ─► accepted
    select public.set_user_role(
      (select id from auth.users where email = 'you@example.com'), 'super_admin');
    ```
+   There is no public admin sign-up. Admins and mentors are ordinary accounts promoted with `set_user_role()`: from the SQL editor (any role), or by a signed-in admin (member, moderator, mentor) or super admin (any role). The person logs out and back in so their token carries the new `user_role` claim; `/admin` and `/mentor` check the claim in `proxy.ts` and the database role in their layouts.
+7. For local development only, you can turn off **Confirm email** so new accounts sign in straight away. The app handles both settings. Keep it on for the live site, with custom SMTP (**Authentication → Emails → SMTP Settings**): Supabase's built-in email only delivers to your project team, two emails an hour.
 
 ## Everyday commands
 
@@ -142,3 +144,38 @@ Migration `20261211120400_conversations_content.sql`.
 - Every content change from the app is written to `audit_log` as `content.insert`, `content.update` or `content.delete`.
 
 Tests: 37 new pgTAP checks in `supabase/tests/database/access.test.sql` (115 in total).
+
+## Member features (migration `20261216120000_member_features.sql`, live since 2026-12-16)
+
+Additive only; no existing table, policy or function changes.
+
+- `video_bookmarks`: a member's saved videos. Only published videos can be saved; each member sees only their own.
+- `mentor_follows`: mentors a member follows. Only listed mentors; each member sees only their own.
+- Notifications:
+  - The asker gets "We got your question" when a question is submitted.
+  - Admins get "New question to review" with the code and title only, never the asker.
+  - Admins are told when a mentor accepts or declines an assignment, and when a video is submitted for review.
+- Realtime: `notifications` joins the `supabase_realtime` publication. Dashboards refresh when a notification arrives. RLS means each user only hears their own.
+- `question_messages` is deliberately left out of Realtime, because a Realtime row would carry `sender_id`. Message alerts reach people through notifications. The admin inbox re-checks every 20 seconds.
+
+Apply with `npm run db:push` only after review. Then regenerate types with `npm run db:types`.
+
+## Mentor applications (migration `20261216130000_mentor_applications.sql`, live since 2026-12-16)
+
+The only way to become a mentor. Every sign-up is a member; "Apply as a mentor" files a pending
+application (server-side with the secret key at sign-up, or with the member's own session from
+the dashboard). The account stays a member until a **super admin** approves.
+
+- `mentor_applications` gains `youtube_url`, `instagram_url`, `facebook_url`, `tiktok_url`, `other_url`
+  (https links to the right site; at least one link required) and `email`, copied from `auth.users`
+  by a trigger, never sent by a client.
+- Reading applications: the applicant (own rows) and super admins only. Normal admins see none.
+- New application: every super admin gets an in-app notification; the applicant gets a confirmation.
+- `review_mentor_application`: super admins only, row-locked (no double approval), refuses staff
+  accounts. Approval: role `mentor`, listed profile with the introduction and topics. Rejection: role
+  stays `member`, `reviewed_by`/`reviewed_at` saved, note sent to the applicant, who may apply again.
+- `set_user_role`: only super admins give or take the mentor role, and only to an account with an
+  approved application (or a former mentor).
+- `set_mentor_active(mentor, active)`: super admins pause or restore a mentor. Paused: role `member`,
+  unlisted, open assignments cancelled; profile, videos and history kept.
+- Emails: in-app notifications only for now; an email provider comes later.

@@ -8,6 +8,8 @@ import { mainNav, authNav } from "@/config/navigation";
 import { NavLink } from "./nav-link";
 import { buttonStyles } from "@/components/ui/button";
 
+const menu = [...mainNav, { label: "Contact", href: "/contact" }];
+
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -36,9 +38,9 @@ export function MobileNav() {
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
-        className="chunky-sm inline-flex size-11 items-center justify-center rounded-xl bg-amber text-ink"
+        className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-cloud"
       >
-        {open ? <X className="size-5" strokeWidth={3} aria-hidden="true" /> : <Menu className="size-5" strokeWidth={3} aria-hidden="true" />}
+        {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
       </button>
 
       <AnimatePresence>
@@ -46,21 +48,21 @@ export function MobileNav() {
           <m.div
             id={panelId}
             key="mobile-panel"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="chunky absolute inset-x-0 top-[calc(100%+0.75rem)] z-40 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[1.4rem] bg-paper p-5"
+            className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-8rem)] overflow-y-auto border-b border-line bg-paper px-5 pb-5 pt-2 sm:px-8"
           >
             <nav aria-label="Mobile">
-              <ul className="grid gap-2">
-                {mainNav.map((item) => (
+              <ul className="divide-y divide-line">
+                {menu.map((item) => (
                   <li key={item.href}>
                     <NavLink
                       href={item.href}
                       onNavigate={close}
-                      className="block rounded-2xl border-2 border-ink bg-cloud px-4 py-3 font-display text-xl font-extrabold text-ink"
-                      activeClassName="bg-amber"
+                      className="block py-3.5 text-lg font-medium"
+                      activeClassName="text-brand"
                     >
                       {item.label}
                     </NavLink>
@@ -68,16 +70,12 @@ export function MobileNav() {
                 ))}
               </ul>
             </nav>
-            <div className="mt-5 grid gap-3">
-              <NavLink href={authNav.ask.href} onNavigate={close} className={buttonStyles({ size: "lg", className: "w-full" })}>
-                {authNav.ask.label}
-              </NavLink>
-              <NavLink
-                href={authNav.login.href}
-                onNavigate={close}
-                className={buttonStyles({ variant: "paper", size: "lg", className: "w-full" })}
-              >
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <NavLink href={authNav.login.href} onNavigate={close} className={buttonStyles({ variant: "paper" })}>
                 {authNav.login.label}
+              </NavLink>
+              <NavLink href={authNav.register.href} onNavigate={close} className={buttonStyles()}>
+                {authNav.register.label}
               </NavLink>
             </div>
           </m.div>

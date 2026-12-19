@@ -3,7 +3,7 @@
  */
 export const siteConfig = {
   name: "Ask GenZ",
-  /** Wordmark parts, rendered as "ask" + "genz". */
+  /** Lowercase wordmark: "ask" in violet, "genz" in ink. */
   wordmark: { lead: "ask", main: "genz" },
   tagline: "Ask Freely. Think Deeply. Learn Better.",
   description:

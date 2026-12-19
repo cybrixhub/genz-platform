@@ -14,5 +14,5 @@ const icons: Record<IconName, LucideIcon> = {
 
 export function CategoryIcon({ name, className }: { name: IconName; className?: string }) {
   const Icon = icons[name];
-  return <Icon aria-hidden="true" strokeWidth={2.5} className={className} />;
+  return <Icon aria-hidden="true" className={className} />;
 }

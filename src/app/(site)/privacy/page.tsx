@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
 import { Container } from "@/components/ui/container";
-import { Sticker } from "@/components/ui/chip";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -32,19 +31,14 @@ export default function PrivacyPage() {
     <>
       <PageHeader
         title="Privacy Policy"
-        description="These are the commitments the platform is being built around. The full, legally reviewed policy will be published here before accounts open."
-        sticker={
-          <Sticker tone="amber" tilt={-3}>
-            Draft
-          </Sticker>
-        }
+        description="This is a draft. These are the commitments the platform is being built around. The full, legally reviewed policy will be published here before accounts open."
       />
-      <Container className="py-14 sm:py-20">
-        <ul className="grid gap-6 md:grid-cols-2">
+      <Container className="py-4 sm:py-8">
+        <ul className="max-w-3xl divide-y divide-line">
           {commitments.map((item) => (
-            <li key={item.title} className="chunky rounded-[1.75rem] bg-paper p-7">
-              <h2 className="text-2xl font-black tracking-[-0.04em]">{item.title}</h2>
-              <p className="mt-3 text-lg leading-relaxed text-ink-soft">{item.body}</p>
+            <li key={item.title} className="py-6">
+              <h2 className="text-xl font-bold">{item.title}</h2>
+              <p className="mt-1.5 text-lg leading-relaxed text-ink-soft">{item.body}</p>
             </li>
           ))}
         </ul>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { AccountBox, DashboardSkeleton, RoleGate } from "@/components/dashboard/role-gate";
 import { mentorPages } from "@/config/dashboard";
 
 export const metadata: Metadata = { title: { default: "Mentor portal", template: "%s · Mentor portal | Ask GenZ" }, robots: { index: false } };
@@ -11,8 +13,18 @@ export const metadata: Metadata = { title: { default: "Mentor portal", template:
  */
 export default function MentorLayout({ children }: LayoutProps<"/mentor">) {
   return (
-    <DashboardShell label="Mentor portal" pages={mentorPages}>
-      {children}
+    <DashboardShell label="Mentor portal" pages={mentorPages}
+      account={
+        <Suspense fallback={null}>
+          <AccountBox />
+        </Suspense>
+      }
+    >
+      <Suspense fallback={<DashboardSkeleton />}>
+        <RoleGate allowed={["mentor"]} path="/mentor">
+          {children}
+        </RoleGate>
+      </Suspense>
     </DashboardShell>
   );
 }

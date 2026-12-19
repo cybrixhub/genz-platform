@@ -12,7 +12,7 @@ export function Rail<T>({
   getKey,
   label,
   grid = "sm:grid-cols-2 lg:grid-cols-3",
-  itemClassName,
+  itemClassName = "w-[84%] max-w-[22rem]",
   className,
 }: {
   items: T[];
@@ -21,6 +21,7 @@ export function Rail<T>({
   label?: string;
   /** Grid columns from `sm` up, e.g. "sm:grid-cols-2 lg:grid-cols-4". */
   grid?: string;
+  /** Phone width of each item. */
   itemClassName?: string;
   className?: string;
 }) {
@@ -28,16 +29,16 @@ export function Rail<T>({
     <ul
       aria-label={label}
       className={cn(
-        // Phone rail: bleed to the screen edges, keep room for the chunky shadows.
-        "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        // Phone rail: bleed to the screen edges.
+        "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         // Larger screens: a grid.
-        "sm:mx-0 sm:grid sm:snap-none sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0",
+        "sm:mx-0 sm:grid sm:snap-none sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0",
         grid,
         className,
       )}
     >
       {items.map((item, index) => (
-        <li key={getKey(item)} className={cn("w-[84%] max-w-[22rem] shrink-0 snap-start sm:w-auto sm:max-w-none", itemClassName)}>
+        <li key={getKey(item)} className={cn("shrink-0 snap-start sm:w-auto sm:max-w-none", itemClassName)}>
           {render(item, index)}
         </li>
       ))}

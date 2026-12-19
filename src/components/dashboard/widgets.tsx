@@ -1,59 +1,21 @@
-import type { ReactNode } from "react";
-import { Lock } from "lucide-react";
 import type { AppNotification } from "@/types";
 import { formatRelative } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-/**
- * An action that needs a signed-in account (accept, assign, publish…).
- * Rendered disabled and labelled honestly until accounts launch.
- */
-export function LockedAction({
-  children,
-  variant = "paper",
-  className,
-}: {
-  children: ReactNode;
-  variant?: "primary" | "paper" | "amber";
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      disabled
-      title="Available when sign-in launches"
-      className={cn(
-        "inline-flex h-10 cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border-2 border-ink px-3.5 font-display text-[0.8125rem] font-bold opacity-80",
-        variant === "primary" && "bg-violet text-paper",
-        variant === "amber" && "bg-amber text-ink",
-        variant === "paper" && "bg-paper text-ink",
-        className,
-      )}
-    >
-      {children}
-      <Lock className="size-3.5 opacity-70" strokeWidth={2.75} aria-hidden="true" />
-      <span className="sr-only">(available when sign-in launches)</span>
-    </button>
-  );
-}
-
 export function NotificationList({ items, now }: { items: AppNotification[]; now: Date }) {
+  if (items.length === 0) {
+    return <p className="px-5 py-6 text-sm text-ink-muted">No notifications yet. Updates about your questions and messages show up here.</p>;
+  }
   return (
-    <ul className="grid gap-2">
+    <ul className="divide-y divide-line">
       {items.map((item) => (
-        <li
-          key={item.id}
-          className={cn(
-            "flex gap-3 rounded-2xl border-2 p-3.5",
-            item.read ? "border-ink/15 bg-paper" : "border-ink bg-lilac",
-          )}
-        >
+        <li key={item.id} className="flex gap-3 px-5 py-3.5">
           <span
             aria-hidden="true"
-            className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", item.read ? "bg-ink/20" : "bg-violet")}
+            className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", item.read ? "bg-line" : "bg-brand")}
           />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold leading-snug">
+            <p className="text-sm font-semibold leading-snug">
               {item.read ? null : <span className="sr-only">Unread: </span>}
               {item.title}
             </p>
@@ -89,11 +51,11 @@ export function BarList({
         <li key={row.key} title={`${row.label}: ${row.value} ${unit}`} className="group">
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="truncate font-semibold">{row.label}</span>
-            <span className="shrink-0 font-display font-extrabold tabular-nums">{row.value}</span>
+            <span className="shrink-0 font-semibold tabular-nums">{row.value}</span>
           </div>
-          <div className="mt-1.5 h-2.5 rounded-full bg-cloud">
+          <div className="mt-1.5 h-2 rounded-full bg-cloud">
             <div
-              className="h-full rounded-full bg-violet transition-[filter] group-hover:brightness-90"
+              className="h-full rounded-full bg-brand transition-[filter] group-hover:brightness-90"
               style={{ width: `${Math.max((row.value / max) * 100, 2)}%` }}
             />
           </div>

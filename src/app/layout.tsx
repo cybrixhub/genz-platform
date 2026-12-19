@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Unbounded } from "next/font/google";
+import { Onest, Unbounded } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -7,11 +7,12 @@ import "./globals.css";
 // Self-hosted at build time by next/font: no runtime requests to Google.
 const display = Unbounded({
   subsets: ["latin"],
+  weight: ["600", "800"],
   variable: "--font-display-face",
   display: "swap",
 });
 
-const body = Instrument_Sans({
+const body = Onest({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F5F6FA",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-xl border-2 border-ink bg-amber px-4 py-2 font-display text-sm font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[60] rounded-xl border border-line bg-brand-soft px-4 py-2 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>

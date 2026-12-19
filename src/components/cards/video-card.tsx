@@ -1,53 +1,64 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Eye, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import type { Category, VideoAnswer } from "@/types";
 import { Avatar } from "@/components/ui/avatar";
-import { toneSolid } from "@/lib/tones";
+import { toneDeep } from "@/lib/tones";
 import { formatCount, formatDuration } from "@/lib/format";
+import { youtubeThumbnail } from "@/lib/youtube";
 import { cn } from "@/lib/utils";
 
-/** Thumbnail drawn in CSS, styled like a bold creator thumbnail. */
+/** Portrait cover, like a status update: who at the top, the question at the bottom.
+ * The YouTube thumbnail sits behind a tinted overlay so the text stays readable. */
 export function VideoCard({ video, category }: { video: VideoAnswer; category?: Category }) {
   return (
-    <article className="group relative flex flex-col">
-      <div
-        className={cn(
-          "chunky press relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[1.5rem] p-5",
-          toneSolid[video.tone],
-        )}
+    <article
+      className={cn(
+        "group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl p-4",
+        toneDeep[video.tone],
+      )}
+    >
+      {video.youtubeId ? (
+        <>
+          <Image
+            src={youtubeThumbnail(video.youtubeId)}
+            alt=""
+            fill
+            unoptimized
+            sizes="(min-width: 1024px) 25vw, 80vw"
+            className="object-cover"
+          />
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/20 to-ink/80" />
+        </>
+      ) : null}
+      <div className="relative flex items-center gap-2.5 text-sm">
+        <Avatar name={video.mentorName} tone={video.tone} size="xs" className="ring-2 ring-paper/90" />
+        <p className="min-w-0 leading-tight">
+          <span className="block truncate font-semibold">{video.mentorName}</span>
+          <span className="block text-xs text-paper/80">{category?.shortName}</span>
+        </p>
+      </div>
+      <span
+        aria-hidden="true"
+        className="relative inline-flex size-14 items-center justify-center self-center rounded-full bg-paper/15 transition-colors group-hover:bg-paper/30"
       >
-        <span className="self-start rounded-full border-2 border-ink bg-paper px-2.5 py-0.5 text-xs font-bold text-ink">
-          {category?.shortName ?? "Video"}
-        </span>
-        <h3 className="line-clamp-3 py-3 font-display text-[1.35rem] font-black leading-[1.05] tracking-[-0.04em] sm:text-[1.45rem]">
-          <Link href="/questions" className="after:absolute after:inset-0 focus-visible:outline-none">
+        <Play className="ml-0.5 size-6 fill-current" />
+      </span>
+      <div className="relative">
+        <h3 className="text-lg font-semibold leading-snug">
+          <Link href={`/questions/${video.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
             {video.title}
           </Link>
         </h3>
-        <div className="flex items-end justify-between">
-          <span
-            aria-hidden="true"
-            className="inline-flex size-14 items-center justify-center rounded-full border-[2.5px] border-ink bg-paper text-ink transition-transform duration-300 group-hover:scale-110"
-          >
-            <Play className="ml-1 size-6 fill-current" />
-          </span>
-          <span className="rounded-lg border-2 border-ink bg-ink px-2 py-0.5 text-xs font-bold text-paper">
-            <span className="sr-only">Duration </span>
-            {formatDuration(video.durationSeconds)}
-          </span>
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-center justify-between gap-3 px-1 text-sm font-semibold">
-        <span className="flex min-w-0 items-center gap-2">
-          <Avatar name={video.mentorName} tone={video.tone} size="xs" />
-          <span className="truncate">{video.mentorName}</span>
-        </span>
-        <span className="flex shrink-0 items-center gap-1 text-ink-muted">
-          <Eye className="size-4" strokeWidth={2.5} aria-hidden="true" />
-          {formatCount(video.views)}
-          <span className="sr-only">views</span>
-        </span>
+        <p className="mt-1.5 flex justify-between text-xs text-paper/80">
+          <span>{formatCount(video.views)} views</span>
+          {video.durationSeconds ? (
+            <span>
+              <span className="sr-only">Duration </span>
+              {formatDuration(video.durationSeconds)}
+            </span>
+          ) : null}
+        </p>
       </div>
     </article>
   );

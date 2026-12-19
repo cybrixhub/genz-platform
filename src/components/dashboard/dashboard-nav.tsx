@@ -50,7 +50,7 @@ const icons: Record<DashboardIcon, LucideIcon> = {
 
 function NavIcon({ name, className }: { name: DashboardIcon; className?: string }) {
   const Icon = icons[name];
-  return <Icon className={className} strokeWidth={2.75} aria-hidden="true" />;
+  return <Icon className={className} aria-hidden="true" />;
 }
 
 /**
@@ -61,9 +61,7 @@ function useActiveSection(page: string, sections: DashboardSection[]) {
   const [spied, setSpied] = useState<{ page: string; id: string } | null>(null);
 
   useEffect(() => {
-    const targets = sections
-      .map((s) => document.getElementById(s.id))
-      .filter((el): el is HTMLElement => el !== null);
+    const targets = sections.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => el !== null);
     if (targets.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -102,7 +100,7 @@ export function DashboardNav({ pages, variant }: { pages: DashboardPage[]; varia
   }, [active, variant]);
 
   if (variant === "rail") {
-    const chip = "inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-2 font-display text-xs font-bold";
+    const chip = "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium";
     return (
       <nav aria-label="Dashboard">
         <ul
@@ -114,20 +112,28 @@ export function DashboardNav({ pages, variant }: { pages: DashboardPage[]; varia
               <Link
                 href={page.href}
                 aria-current={page.href === pathname ? "page" : undefined}
-                className={cn(chip, page.href === pathname ? "bg-amber text-ink" : "bg-paper text-ink")}
+                className={cn(
+                  chip,
+                  page.href === pathname
+                    ? "border-brand-soft bg-brand-soft text-brand-deep"
+                    : "border-line bg-paper text-ink",
+                )}
               >
                 <NavIcon name={page.icon} className="size-3.5" />
                 {page.label}
               </Link>
             </li>
           ))}
-          {sections.length ? <li aria-hidden="true" className="h-6 w-0.5 shrink-0 rounded-full bg-ink/25" /> : null}
+          {sections.length ? <li aria-hidden="true" className="h-6 w-px shrink-0 bg-line-strong" /> : null}
           {sections.map((section) => (
             <li key={section.id} data-id={section.id} className="shrink-0">
               <a
                 href={`#${section.id}`}
                 aria-current={active === section.id ? "location" : undefined}
-                className={cn(chip, active === section.id ? "bg-ink text-paper" : "border-ink/30 bg-paper text-ink")}
+                className={cn(
+                  chip,
+                  active === section.id ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink-soft",
+                )}
               >
                 {section.label}
               </a>
@@ -149,23 +155,25 @@ export function DashboardNav({ pages, variant }: { pages: DashboardPage[]; varia
                 href={page.href}
                 aria-current={open ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 font-display text-sm font-bold transition-colors",
-                  open ? "border-ink bg-amber text-ink" : "border-transparent text-ink hover:border-ink hover:bg-cloud",
+                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.9375rem] font-medium transition-colors",
+                  open ? "bg-brand-soft text-brand-deep" : "hover:bg-cloud",
                 )}
               >
                 <NavIcon name={page.icon} className="size-[1.15rem]" />
                 {page.label}
               </Link>
               {open && page.sections.length ? (
-                <ul className="mb-2 ml-[1.35rem] mt-1.5 grid gap-0.5 border-l-2 border-ink/15 pl-3">
+                <ul className="mb-2 ml-[1.35rem] mt-1.5 grid gap-0.5 border-l border-line pl-3">
                   {page.sections.map((section) => (
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
                         aria-current={active === section.id ? "location" : undefined}
                         className={cn(
-                          "flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm font-semibold transition-colors",
-                          active === section.id ? "bg-ink text-paper" : "text-ink-soft hover:bg-cloud hover:text-ink",
+                          "flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm transition-colors",
+                          active === section.id
+                            ? "font-semibold text-brand-deep"
+                            : "text-ink-soft hover:bg-cloud hover:text-ink",
                         )}
                       >
                         <NavIcon name={section.icon} className="size-4" />

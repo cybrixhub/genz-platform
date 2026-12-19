@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Stat } from "@/types";
-import { toneSolid } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 /** Greeting row at the top of a dashboard. */
@@ -10,7 +9,7 @@ export function PageIntro({
   description,
   action,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   action?: ReactNode;
@@ -19,9 +18,9 @@ export function PageIntro({
     <div id="overview" className="scroll-mt-40 lg:scroll-mt-8">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-display text-sm font-bold text-ink-muted">{eyebrow}</p>
-          <h1 className="mt-1 text-[clamp(1.9rem,5vw,3rem)] font-black leading-[0.98] tracking-[-0.045em]">{title}</h1>
-          {description ? <p className="mt-3 max-w-xl text-ink-soft">{description}</p> : null}
+          {eyebrow ? <p className="mb-1 text-sm text-ink-muted">{eyebrow}</p> : null}
+          <h1 className="text-2xl font-bold leading-tight sm:text-[2rem]">{title}</h1>
+          {description ? <p className="mt-2 max-w-2xl text-ink-soft">{description}</p> : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
@@ -31,14 +30,12 @@ export function PageIntro({
 
 export function StatGrid({ stats, columns = "lg:grid-cols-4" }: { stats: Stat[]; columns?: string }) {
   return (
-    <ul className={cn("mt-7 grid grid-cols-2 gap-3 sm:gap-4", columns)}>
+    <ul className={cn("mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line", columns)}>
       {stats.map((stat) => (
-        <li key={stat.label} className={cn("chunky flex flex-col rounded-[1.35rem] p-4 sm:p-5", toneSolid[stat.tone])}>
-          <span className="font-display text-[clamp(1.75rem,6vw,2.5rem)] font-black leading-none tracking-[-0.05em]">
-            {stat.value}
-          </span>
-          <span className="mt-2 text-sm font-bold leading-tight">{stat.label}</span>
-          {stat.hint ? <span className="mt-0.5 text-xs font-semibold opacity-75">{stat.hint}</span> : null}
+        <li key={stat.label} className="bg-paper p-4 sm:p-5">
+          <span className="block text-[1.75rem] font-bold leading-none">{stat.value}</span>
+          <span className="mt-2 block text-sm font-medium leading-tight">{stat.label}</span>
+          {stat.hint ? <span className="mt-1 block text-xs text-ink-muted">{stat.hint}</span> : null}
         </li>
       ))}
     </ul>
@@ -69,25 +66,25 @@ export function Panel({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("chunky min-w-0 scroll-mt-40 rounded-[1.75rem] bg-paper lg:scroll-mt-8", className)}
+      className={cn("card min-w-0 scroll-mt-40 rounded-2xl bg-paper lg:scroll-mt-8", className)}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b-[2.5px] border-ink px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4">
         <div className="min-w-0">
-          <h2 id={headingId} className="text-xl font-black tracking-[-0.035em] sm:text-2xl">
+          <h2 id={headingId} className="text-lg font-bold">
             {title}
           </h2>
           {description ? <p className="mt-1 text-sm text-ink-muted">{description}</p> : null}
         </div>
         {action}
       </div>
-      <div className={flush ? undefined : "p-5 sm:p-6"}>{children}</div>
+      <div className={flush ? undefined : "p-5"}>{children}</div>
     </section>
   );
 }
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-2xl border-2 border-dashed border-ink/40 p-6 text-center text-sm font-semibold text-ink-muted">
+    <p className="rounded-2xl border border-dashed border-line-strong p-6 text-center text-sm font-semibold text-ink-muted">
       {children}
     </p>
   );

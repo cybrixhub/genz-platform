@@ -25,7 +25,7 @@ Lucide icons, Motion (LazyMotion, about 15kb), and fonts self-hosted through `ne
 src/
   app/
     layout.tsx            Root: fonts, metadata, skip link, Motion provider
-    globals.css           Design tokens (@theme) and chunky utilities (chunky, press, bg-grid)
+    globals.css           Design tokens (@theme) and utilities (card, bubble-in, bubble-out)
     (site)/               Public site, wrapped in Navbar + Footer
       page.tsx            Homepage
       topics/ mentors/ questions/ questions/ask/ about/ contact/ privacy/
@@ -35,12 +35,12 @@ src/
     admin/                Admin console: own layout, future role guard
     sitemap.ts robots.ts not-found.tsx
   components/
-    ui/                   Button, Chip, Sticker, Avatar, Container, Section
-    brand/                SVG logo mark and wordmark
-    layout/               Navbar, MobileNav, NavLink, Footer, MinimalShell
-    cards/                Category, Mentor, Question, Video, Discussion, Session, Testimonial cards
+    ui/                   Button, Chip, Avatar, Container, Section, Rail
+    brand/                SVG logo
+    layout/               Navbar, MobileNav, TabBar, NavLink, Footer, MinimalShell
+    cards/                Rows and cards: category, mentor, question, video, discussion, session
     home/                 One file per homepage section
-    motion/               MotionProvider, Reveal (client islands)
+    motion/               MotionProvider (client)
     shared/               PageHeader, PhaseNotice
   config/                 site.ts (brand), navigation.ts
   data/categories.ts      The 8 topic areas and subtopics from the requirements (product content)
@@ -48,7 +48,7 @@ src/
   lib/data/               Data access layer: the only thing the UI calls
   lib/                    utils, format, status (9 question statuses), tones
   types/                  Domain types that mirror the planned database schema
-docs/BRAND.md             Logo, chunky style rules and palette
+docs/BRAND.md             Chat-first style rules, logo and palette
 docs/BUILD-PLAN.md        Milestones, following the requirements document phases
 docs/DATABASE.md          Supabase setup, commands, tests and admin tasks
 supabase/                 Migrations, seed data, pgTAP access tests, local config
@@ -57,7 +57,7 @@ supabase/                 Migrations, seed data, pgTAP access tests, local confi
 ## Architecture notes
 
 - **Server Components by default.** Only `NavLink` (active state), `MobileNav`, `MotionProvider` and
-  `Reveal` are client components. Every route is prerendered as static.
+  the dashboard nav and inbox are client components. Every route is prerendered as static.
 - **Data boundary.** Components never import mock files directly. They call `src/lib/data`. In
   Phase 2, replace those function bodies with Supabase queries and keep the signatures.
 - **RBAC-ready routing.** `dashboard`, `mentor` and `admin` each have their own layout. That is where

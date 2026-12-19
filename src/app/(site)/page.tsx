@@ -1,14 +1,11 @@
 import { Hero } from "@/components/home/hero";
-import { TopicMarquee } from "@/components/home/topic-marquee";
 import { HowItWorks } from "@/components/home/how-it-works";
-import { FeaturedMentors } from "@/components/home/featured-mentors";
 import { Trending } from "@/components/home/trending";
 import { Categories } from "@/components/home/categories";
 import { VideoAnswers } from "@/components/home/video-answers";
-import { Discussions } from "@/components/home/discussions";
-import { LiveSessions } from "@/components/home/live-sessions";
-import { Testimonials } from "@/components/home/testimonials";
-import { ClosingCta } from "@/components/home/closing-cta";
+import { FeaturedMentors } from "@/components/home/featured-mentors";
+import { Community } from "@/components/home/community";
+import { Closing } from "@/components/home/closing";
 import {
   getCategories,
   getCategoryMap,
@@ -18,38 +15,48 @@ import {
   getRecentlyAnswered,
   getTestimonials,
   getTrendingQuestions,
+  getNow,
   getUpcomingSessions,
-  referenceNow,
 } from "@/lib/data";
 
-/** Homepage, in the order of the requirements document (section 4). */
+/**
+ * Homepage, all from Supabase. A section with nothing published yet is left out
+ * rather than filled with examples. Holds everything the requirements list for it (section 4),
+ * grouped so each part answers one question: what is this, how does it
+ * work, what are people asking, about what, who answers, how do I join.
+ */
 export default async function HomePage() {
-  const [categories, categoryMap, mentors, trending, answered, videos, discussions, sessions, testimonials] =
+  const [categories, categoryMap, mentors, trending, answered, videos, discussions, sessions, testimonials, now] =
     await Promise.all([
       getCategories(),
       getCategoryMap(),
       getMentors(3),
-      getTrendingQuestions(4),
+      getTrendingQuestions(),
       getRecentlyAnswered(3),
       getLatestVideoAnswers(4),
       getDiscussions(3),
       getUpcomingSessions(4),
       getTestimonials(),
+      getNow(),
     ]);
+
+  // Each question appears once: open ones here, answered ones in the other list.
+  const discussed = trending.filter((q) => !answered.some((a) => a.id === q.id)).slice(0, 3);
 
   return (
     <>
       <Hero />
-      <TopicMarquee categories={categories} />
       <HowItWorks />
+      {discussed.length || answered.length ? (
+        <Trending mostDiscussed={discussed} recentlyAnswered={answered} categoryMap={categoryMap} now={now} />
+      ) : null}
       <Categories categories={categories} />
-      <FeaturedMentors mentors={mentors} />
-      <Trending mostDiscussed={trending} recentlyAnswered={answered} categoryMap={categoryMap} now={referenceNow} />
-      <VideoAnswers videos={videos} categoryMap={categoryMap} />
-      <Discussions discussions={discussions} categoryMap={categoryMap} now={referenceNow} />
-      <LiveSessions sessions={sessions} />
-      <Testimonials testimonials={testimonials} />
-      <ClosingCta />
+      {videos.length ? <VideoAnswers videos={videos} categoryMap={categoryMap} /> : null}
+      {mentors.length ? <FeaturedMentors mentors={mentors} /> : null}
+      {discussions.length || sessions.length ? (
+        <Community discussions={discussions} sessions={sessions} categoryMap={categoryMap} now={now} />
+      ) : null}
+      <Closing testimonials={testimonials} />
     </>
   );
 }

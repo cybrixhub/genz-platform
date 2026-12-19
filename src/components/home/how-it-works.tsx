@@ -1,63 +1,37 @@
-import { Compass, MessageCircleQuestion, PlayCircle, UserRoundCheck, type LucideIcon } from "lucide-react";
-import type { Tone } from "@/types";
-import { Section, SectionHeading } from "@/components/ui/section";
-import { Reveal } from "@/components/motion/reveal";
-import { toneSolid } from "@/lib/tones";
-import { cn } from "@/lib/utils";
+import { Container } from "@/components/ui/container";
 
-const steps: { title: string; body: string; icon: LucideIcon; tone: Tone }[] = [
-  {
-    title: "Ask your question",
-    body: "Write it the way you'd say it. Keep your name or go anonymous.",
-    icon: MessageCircleQuestion,
-    tone: "violet",
-  },
-  {
-    title: "Select a relevant topic",
-    body: "Pick from eight topic areas so the right people see it.",
-    icon: Compass,
-    tone: "amber",
-  },
-  {
-    title: "Choose a mentor",
-    body: "Pick someone you trust, or let us assign the best mentor for you.",
-    icon: UserRoundCheck,
-    tone: "bubblegum",
-  },
-  {
-    title: "Receive a video response",
-    body: "Your mentor records a real answer. We review it, publish it, and tell you.",
-    icon: PlayCircle,
-    tone: "cyan",
-  },
+const steps = [
+  { title: "Ask your question", body: "In your own words, with your name or without it." },
+  { title: "Pick a topic", body: "Eight areas, so it reaches the right people." },
+  { title: "Choose a mentor", body: "Or let our team match you with one." },
+  { title: "Get a video answer", body: "We review it, publish it and let you know." },
 ];
 
+/** The site's one dark band: the four steps, in order. */
 export function HowItWorks() {
   return (
-    <Section labelledBy="how-title" className="border-b-[3px] border-ink bg-paper">
-      <SectionHeading
-        id="how-title"
-        title="How it works"
-        description="From the question in your head to a video answer from someone who knows the subject."
-      />
-      <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, index) => (
-          <li key={step.title}>
-            <Reveal delay={index * 0.07} className="h-full">
-              <div className={cn("chunky flex h-full flex-col rounded-[1.75rem] p-6", toneSolid[step.tone])}>
-                <div className="flex items-start justify-between">
-                  <span className="font-display text-7xl font-black leading-[0.8] tracking-[-0.06em]">{index + 1}</span>
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl border-[2.5px] border-ink bg-paper text-ink">
-                    <step.icon className="size-6" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                </div>
-                <h3 className="mt-8 text-xl font-extrabold leading-tight tracking-[-0.03em]">{step.title}</h3>
-                <p className="mt-2 text-[0.9375rem] font-medium leading-snug opacity-90">{step.body}</p>
+    <section aria-labelledby="how-title" className="bg-ink text-paper">
+      <Container className="py-10 sm:py-14">
+        <h2 id="how-title" className="text-2xl font-extrabold sm:text-[2rem]">
+          How it works
+        </h2>
+        <ol className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => (
+            <li key={step.title} className="flex gap-3.5">
+              <span
+                aria-hidden="true"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-amber font-display text-base font-extrabold text-ink"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold leading-snug">{step.title}</h3>
+                <p className="mt-0.5 text-[0.9375rem] leading-snug text-paper/75">{step.body}</p>
               </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-    </Section>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
   );
 }

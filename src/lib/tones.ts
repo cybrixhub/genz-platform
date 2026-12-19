@@ -1,21 +1,26 @@
 import type { Tone } from "@/types";
 
-/** Solid colour blocks with an accessible text colour. */
-export const toneSolid: Record<Tone, string> = {
-  violet: "bg-violet text-paper",
-  cyan: "bg-cyan text-ink",
-  amber: "bg-amber text-ink",
-  bubblegum: "bg-bubblegum text-ink",
+/**
+ * Data stores a tone key; the look is decided here. Keys are stable names,
+ * not literal colours.
+ */
+
+/** Pale fill with deep text of the same hue: avatars, icons, status pills. */
+export const toneSoft: Record<Tone, string> = {
+  violet: "bg-indigo-tint text-indigo-deep",
+  cyan: "bg-teal-tint text-teal-deep",
+  amber: "bg-ochre-tint text-ochre-deep",
+  bubblegum: "bg-rose-tint text-rose-deep",
   ink: "bg-ink text-paper",
-  paper: "bg-paper text-ink",
+  paper: "bg-wall text-ink-soft",
 };
 
-/** Soft tints for larger surfaces. */
-export const toneSoft: Record<Tone, string> = {
-  violet: "bg-lilac text-ink",
-  cyan: "bg-sky text-ink",
-  amber: "bg-butter text-ink",
-  bubblegum: "bg-blush text-ink",
+/** Deep fill with white text: video covers. */
+export const toneDeep: Record<Tone, string> = {
+  violet: "bg-indigo-deep text-paper",
+  cyan: "bg-teal-deep text-paper",
+  amber: "bg-ochre-deep text-paper",
+  bubblegum: "bg-rose-deep text-paper",
   ink: "bg-ink text-paper",
-  paper: "bg-paper text-ink",
+  paper: "bg-brand-deep text-paper",
 };

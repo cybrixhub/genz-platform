@@ -60,3 +60,17 @@ export function formatDateTime(iso: string): string {
     timeZone: "UTC",
   }).format(new Date(iso)) + " UTC";
 }
+
+/** "18:05", the timestamp inside a chat bubble. */
+export function formatClock(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date(iso));
+}
+
+/** "Today", "Yesterday" or "9 December": the day divider in a chat. */
+export function formatDay(iso: string, now: Date): string {
+  const day = (d: Date) => Math.floor(d.getTime() / 86_400_000);
+  const ago = day(now) - day(new Date(iso));
+  if (ago === 0) return "Today";
+  if (ago === 1) return "Yesterday";
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(iso));
+}

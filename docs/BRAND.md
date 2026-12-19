@@ -1,38 +1,47 @@
 # Ask GenZ brand
 
-**Name:** Ask GenZ. It is written in lowercase in the wordmark (`ask` + `genz`).
+**Name:** Ask GenZ.
 **Tagline:** Ask Freely. Think Deeply. Learn Better.
-**Hero line:** Your Questions Deserve Better Answers.
+**Hero line:** Your questions deserve better answers.
 
-The name, tagline and social links live in one file, `src/config/site.ts`. The wordmark, page titles, metadata and footer all read from it.
+The name, tagline and social links live in one file, `src/config/site.ts`.
 
-## Logo
+## The idea
 
-- **Mark.** A chunky amber speech bubble with a heavy ink outline, a bold question mark and a hard offset shadow. It is drawn as inline SVG in `src/components/brand/logo.tsx`, so it needs no image request, and the favicon (`src/app/icon.svg`) uses the same shape.
-- **Wordmark.** Lowercase Unbounded ExtraBold with tight tracking: "ask" in violet (amber on dark backgrounds) and "genz" in ink.
-- **Motion.** The mark tilts slightly on hover.
+A bold voice on a clean page. Headlines, buttons and the logo are loud; the content around them stays quiet and easy to read. Asking here should feel as easy as texting. Conversation is the visual language: chat bubbles, list rows, ticks and timestamps. The patterns are familiar from messaging apps; the palette, logo and layout are our own. Do not copy another app's logo, wallpaper or branding.
 
-## Look: "chunky"
+## Rules
 
 | Element | Rule |
 | --- | --- |
-| Outlines | 2–3px solid ink (`#111827`) on cards, buttons and chips |
-| Shadows | Hard offset ink shadows with no blur (`chunky`, `chunky-sm` and `chunky-lg` utilities) |
-| Press | Buttons lift on hover and press flat on click (`press` utility) |
-| Colour | Solid blocks of violet, cyan, amber and bubblegum. No neon and no decorative gradients |
-| Type | Unbounded for display text, Instrument Sans for body text |
-| Personality | Slightly tilted stickers, used sparingly (at most one or two per section) |
-| Background | A faint grid paper on the hero and page headers |
+| Surfaces | Content panels: white, one thin line (`card`), no shadow |
+| Bold recipe | Ink outline + hard offset shadow (`pop`, `pop-lg`, `press`): buttons, topic tiles, the hero and the logo |
+| Bold places | The hero (grid paper, headline with a tilted violet block, one amber sticker), the dark "How it works" band, the topic tiles in their own colours, and the violet closing band. Question, chat and mentor lists stay quiet |
+| Bubbles | `bubble-in` (white, left) and `bubble-out` (lilac, right). Staff-only notes are pale yellow |
+| Lists | Questions, discussions, sessions and chats are rows in one panel, not separate cards |
+| Ticks | One tick: with our team. Two: a mentor has it. Two blue: answer published. The label is always written beside them |
+| Type | Unbounded ExtraBold for page and section titles (`h1`, `h2`), Onest for everything else. Sentence case |
+| Colour | Violet is for actions and the current page. Amber is for the logo and highlights. Topic tints belong to avatars and icons |
+| Motion | The hero chat arrives message by message on large screens. Nothing else moves by itself |
+| Copy | Short, plain and honest. No slang for its own sake |
+| Phones | Bottom tabs (Home, Questions, Ask, Topics, Mentors). An open chat fills the screen |
+
+## Logo
+
+An amber speech bubble with an ink outline, hard shadow and a question mark, beside the lowercase wordmark "askgenz" ("ask" in violet). In `src/components/brand/logo.tsx`, and the same mark in `src/app/icon.svg` and `favicon.ico`.
 
 ## Palette
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| ink | #111827 | Text, outlines, shadows, dark sections |
-| violet | #6558F5 | Primary actions, faith category |
-| cyan | #35B6C9 | Psychology and Pakistan categories |
-| amber | #FFB86B | Logo, highlights, live sessions |
-| bubblegum | #FF9EC7 | Culture and relationships categories |
+| ink | #111827 | Text, outlines, hard shadows, the dark band |
+| brand | #6558F5 | Actions, links, wordmark |
+| brand-soft | #E6E3FF | Outgoing bubbles, current page |
+| amber | #FFB86B | Logo, sticker, step numbers |
+| wall | #EBE9FA | Chat background |
 | cloud | #F5F6FA | Page background |
+| tick | #1666B8 | Answered |
+| note | #FFF4D1 | Staff notes, preview notice |
+| live | #B53620 | Live, urgent, overdue |
 
-Tints (lilac, sky, butter, blush) are used for large surfaces. All tokens live in the `@theme` block of `src/app/globals.css`.
+Topic tints (indigo, teal, ochre, rose) are pairs of a pale fill and a deep text colour. Data stores a tone key and `src/lib/tones.ts` decides how it looks. All tokens live in the `@theme` block of `src/app/globals.css`.

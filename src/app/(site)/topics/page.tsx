@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
 import { Container } from "@/components/ui/container";
 import { CategoryIcon } from "@/components/cards/category-icon";
-import { Sticker } from "@/components/ui/chip";
 import { getCategories } from "@/lib/data";
-import { toneSolid } from "@/lib/tones";
+import { toneSoft } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -22,19 +21,14 @@ export default async function TopicsPage() {
       <PageHeader
         title="Explore topics"
         description={`${categories.length} topic areas and ${total} subtopics. Pick one and see the questions, mentors and videos behind it.`}
-        sticker={
-          <Sticker tone="cyan" tilt={-3}>
-            Every question has a home
-          </Sticker>
-        }
       >
-        <nav aria-label="Jump to a topic" className="mt-8">
+        <nav aria-label="Jump to a topic" className="mt-6">
           <ul className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <li key={category.id}>
                 <a
                   href={`#${category.slug}`}
-                  className="chunky-sm press inline-flex rounded-full bg-paper px-3.5 py-1.5 font-display text-xs font-bold sm:text-sm"
+                  className="inline-flex rounded-full bg-brand-soft px-4 py-2 text-sm font-medium text-brand-deep hover:bg-brand-soft/70"
                 >
                   {category.shortName}
                 </a>
@@ -44,38 +38,41 @@ export default async function TopicsPage() {
         </nav>
       </PageHeader>
 
-      <Container className="grid gap-10 py-14 sm:py-20">
-        {categories.map((category) => (
-          <section
-            key={category.id}
-            id={category.slug}
-            aria-labelledby={`${category.slug}-title`}
-            className="chunky-lg overflow-hidden rounded-[2rem] bg-paper"
-          >
-            <div className={cn("flex flex-col gap-5 border-b-[3px] border-ink p-6 sm:flex-row sm:items-center sm:p-8", toneSolid[category.tone])}>
-              <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-2xl border-[3px] border-ink bg-paper text-ink">
-                <CategoryIcon name={category.icon} className="size-8" />
-              </span>
-              <div>
-                <h2 id={`${category.slug}-title`} className="text-2xl font-black leading-tight tracking-[-0.04em] sm:text-3xl">
-                  {category.name}
-                </h2>
-                <p className="mt-1.5 font-medium opacity-90">{category.description}</p>
-              </div>
-              <span className="font-display text-6xl font-black leading-none opacity-40 sm:ml-auto">{category.letter}</span>
-            </div>
-            <ul className="flex flex-wrap gap-2.5 p-6 sm:p-8">
-              {category.subtopics.map((topic) => (
-                <li
-                  key={topic}
-                  className="rounded-full border-2 border-ink bg-cloud px-3.5 py-1.5 text-sm font-bold"
+      <Container className="py-4 sm:py-8">
+        <div className="divide-y divide-line">
+          {categories.map((category) => (
+            <section
+              key={category.id}
+              id={category.slug}
+              aria-labelledby={`${category.slug}-title`}
+              className="grid gap-4 py-7 lg:grid-cols-[20rem_1fr] lg:gap-10"
+            >
+              <div className="flex gap-3.5">
+                <span
+                  className={cn(
+                    "inline-flex size-12 shrink-0 items-center justify-center rounded-full",
+                    toneSoft[category.tone],
+                  )}
                 >
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+                  <CategoryIcon name={category.icon} className="size-5" />
+                </span>
+                <div>
+                  <h2 id={`${category.slug}-title`} className="text-xl font-bold leading-snug">
+                    {category.name}
+                  </h2>
+                  <p className="mt-1 text-ink-muted">{category.description}</p>
+                </div>
+              </div>
+              <ul className="flex flex-wrap content-start gap-2">
+                {category.subtopics.map((topic) => (
+                  <li key={topic} className="card rounded-full bg-paper px-3.5 py-1.5 text-[0.9375rem]">
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       </Container>
     </>
   );
